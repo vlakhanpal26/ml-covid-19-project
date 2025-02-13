@@ -2,6 +2,8 @@
 layout: default
 ---
 
+This is a test. I am updating this page for our CS 7641 group.
+
 Text can be **bold**, _italic_, or ~~strikethrough~~.
 
 [Link to another page](./another-page.html).
