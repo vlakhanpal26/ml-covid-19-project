@@ -2,7 +2,7 @@
 layout: default
 ---
 
-This is a test. I am updating this page for our CS 7641 group.
+This is a test. I am updating this page for our CS 7641 group. I want to see if my commit works.
 
 Text can be **bold**, _italic_, or ~~strikethrough~~.
 
