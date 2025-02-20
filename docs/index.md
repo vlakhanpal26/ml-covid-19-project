@@ -61,7 +61,7 @@ According to the current literature, we expect those who are more financially st
 
 ## Gantt Chart
 
-<img src="/docs/assets/css/ganett_chart.png" alt="Ganett Chart" width="800"/>
+<img src="/docs/assets/ganett_chart.png" alt="Ganett Chart" width="800"/>
 
 
 ## Project Award Eligibility
