@@ -1,5 +1,7 @@
 ---
 layout: default
+title: "Prediction of COVID-19 Perception Using Personal Financial Circumstances"
+description: "CS 7641 Group 16"
 ---
 
 # Introduction and Background
