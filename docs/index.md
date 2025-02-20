@@ -61,7 +61,8 @@ According to the current literature, we expect those who are more financially st
 
 ## Gantt Chart
 
-![Ganett Chart](assets/css/ganett_chart.png)
+<img src="assets/css/ganett_chart.png" alt="Ganett Chart" width="200"/>
+
 
 ## Project Award Eligibility
 We would like to be considered. 
