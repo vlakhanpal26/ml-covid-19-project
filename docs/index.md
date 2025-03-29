@@ -42,7 +42,7 @@ Understanding this relationship is crucial for refining public health messaging,
 # Results and Discussion
 
 ## Hierarchical Clustering
-[add image]
+![Dendrogram](hclustering.png)
 
 The visualization provides us with possible natural groups in our dataset. Based on the dendrogram, the strongest natural groups appear to be either two or three clusters. 
 
