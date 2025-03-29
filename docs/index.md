@@ -28,11 +28,43 @@ Understanding this relationship is crucial for refining public health messaging,
 3. We would use **outlier elimination**, specifically interquartiles or z-scores to increase our  model stability and improve the overall performance in our models.
 
 ## ML Algorithms and Models
-1. **K-Means** (sklearn.cluster.KMeans) is a clustering algorithm that partitions the data into k-clusters by minimizing within-cluster variance. This model would allow us to effectively identify natural groupings with simplicity and speed
-2. **SVMs** (sklearn.svm.SVC) are classifiers that can handle high-dimensional data and complex boundaries by using kernel functions. This algorithm is known to work better in higher dimensions and can maximize the margin between prediction classes, providing a good generalization.
-3. **Logistic regression** (sklearn.linear_model.LogisticRegression) is interpretable, fast, and can handle large datasets efficiently. This algorithm can be used as a baseline to compare with more complex models since logistic regression models are fast to train and provide interpretable coefficients that can be used to understand the influence of each feature.
+1. **Hierarchical Clustering**
+- What & Why: Hierarchical clustering is an unsupervised learning technique that groups data points based on similarity, producing a tree-like structure called a dendrogram. Although our target variable has three predefined labels, this method helps us explore whether the data naturally clusters into three distinct groups, as expected, or whether there are more or fewer groupings. By identifying the potential number of natural clusters that emerge, we can gain insights into how individuals’ financial circumstances correlate with their perception of COVID-19 and better understand the separability or overlap between the groups. This can help inform future decisions for data preprocessing, feature engineering, or model selection/design.
+- How: We used the scipy.cluster.hierarchy package to apply hierarchical clustering and visualize the results with a dendrogram. After clustering, we “cut” the dendrogram into three clusters, given we have three expected perception classes (not worried, somewhat worried, or very worried about COVID-19). This clustering helped us understand the structure of the data and could inform how we distinguish these categories.
+2. **SVMs**
+- What & Why: SVM is a powerful classifier that finds the hyperplane that best separates the classes in high-dimensional spaces. We chose SVM because it performs well with high-dimensional data and complex feature spaces. SVM maximizes the margin between classes, which helps with generalization, especially in cases like ours where there might be complex decision boundaries due to diverse perceptions of COVID-19. Additionally, SVM is robust to overfitting, which is important given our limited sample size, and it can be regularized if necessary to improve performance.
+- How: We implemented SVM using the sklearn.svm.SVC function. The model was trained on the data both with and without MCA applied,andthe SVM classifier was then used to predict the perception of COVID-19.
+3. **Logistic Regression**
+- What & Why: Logistic regression is a simple and effective classification algorithm that models the probability of an event occurring using the sigmoid function. We chose logistic regression as a starting point due to its simplicity and training speed, making it a good baseline model for comparison with more complex methods. It is particularly useful for multi-class classification and also provides interpretable coefficients, helping us understand the impact of each feature on the final prediction. 
+- How: We plan to implement logistic regression using sklearn.linear_model.LogisticRegression, applying softmax and cross-entropy loss to handle multi-class classification. Each category will be treated as a separate class, and the model will output probabilities for each class, allowing us to determine the final predicted category based on the highest probability.
+
 
 # Results and Discussion
+
+## Hierarchical Clustering##
+[add image]
+
+The visualization provides us with possible natural groups in our dataset. Based on the dendrogram, the strongest natural groups appear to be either two or three clusters. 
+
+We performed hierarchical clustering with all the features and with MCA components. We found that using MCA components significantly improved the model’s performance as it removed noise from the data and made the distinction between the data points more apparent. 
+
+# Evaluation Metrics
+
+|               | Before MCA (k=2) | Before MCA (k=3) | After MCA (k=2) | After MCA (k=3) |
+|---------------|-------------------|------------------|-----------------|----------------|
+| **Silhouette Score**     | 0.083736          | 0.0728045         | 0.291713        | 0.214026       |
+| **Davies-Bouldin Score**  | 3.095933          | 3.596878          | 1.190206        | 1.519746       |
+| **Fowles Mallow Score**   | 0.459663          | 0.392232          | 0.482935        | 0.385412       |
+
+The Silhouette score measures separation and cohesion of clusters and ranges from [-1, 1]. A score of 1 indicates well-separated clusters with strong cohesion, while a score closer to -1 suggests poor clustering. Our silhouette score for two clusters is 0.29, indicating weak clustering. This could be due to poor feature selection, limiting the model’s ability to differentiate between groups, or too few samples, reducing the model’s ability to establish clear relationships within the data. 
+The Davies-Bouldin score measures how separated and compact the clusters are. A score of 0 means perfect separation and < 1 is ideal. Our score of 1.19 indicates decent compactness. When k=3, there was slightly worse cluster separation. This may be indicating that although the clustering is tight, the points in the clusters may not be closely related or there may be significant overlap between two groups. 
+This is likely the case because the Fowlkes-Mallow score – which quantifies similarity within clusters – is not very high at 0.48 for k=2 and 0.38 for k=3. Note that the score ranges from 0 to 1, with 1 indicating perfect clustering (high similarity within clusters and low similarity between clusters) and 0 indicating poor clustering. Interestingly enough, Fowlkes-Mallow score was lower for k=3 even though it appears that the data naturally grouped into three categories: not worried, somewhat worried, and very worried about COVID-19. This suggests we may need to reexamine our data to determine if, currently, the data better divides into 2 groups and what gaps exist that we may need to address.
+
+# Future Steps
+To improve the clustering, we may need to enhance the distinction within our data. We will experiment with decreasing/increasing the number of MCA components, which may result in improved feature selection. Additionally, will also implement SMOTE (Synthetic Minority Over-sampling Technique) to improve the quality and representativeness of the data by generating synthetic data points for any underrepresented classes, ensuring more balanced samples across all target labels. Finally, looking into other linkage methods for hierarchical clustering may also be beneficial. Currently, we are using Ward linkage, as it produces the most organized dendrogram, but testing other methods like complete and average linkage may reveal alternative natural groupings in the data
+
+
+
 
 ## Quantitative Metrics
 1. **F1-score** is particularly valuable when classes are imbalanced because it balances the trade-off between precision and recall. We aim to have an F1 score close to 1. 
@@ -59,7 +91,7 @@ According to the current literature, we expect those who are more financially st
 
 | Name        | Proposal Contributions |
 | ----------- | ----------- |
-| Riya        | Gantt chart, expected results, found dataset, set up GitHub, slides, GitHib Pages       |
+| Riya        | Gantt chart, expected results, found dataset, set up GitHub, slides, GitHib Pages, Hierarchical Clustering       |
 | Vedika      | Gantt chart, Project Goals, Dataset, slides        |
 | Smera       | Introduction/Background, Problem Definition, GitHub pages, slides, Gantt chart, video        |
 | Alex        | Data pre-processing, ML algorithms, quantitative metrics, slides, video        |
