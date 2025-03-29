@@ -68,7 +68,7 @@ To improve the clustering, we may need to enhance the distinction within our dat
 
 
 
-## Quantitative Metrics
+## Quantitative Metrics [probably remove this]
 1. **F1-score** is particularly valuable when classes are imbalanced because it balances the trade-off between precision and recall. We aim to have an F1 score close to 1. 
 2. **AUROC** measures how well the model ranks or separates the different classes across different thresholds, and it works well for multi-category classification and imbalanced data. AUROC of 0.5 indicates random guessing, while 1.0 indicates perfect discrimination. We aim to have an AUROC of near 1. 
 3. **Silhouette** measures how well separated different clusters are and how cohesive points within the same clusters are, and works well for smaller datasets, like ours. We plan to use this metric along with the k-means model. We expect to have well clustered results, meaning we expect a score close to 1.
@@ -89,7 +89,7 @@ According to the current literature, we expect those who are more financially st
 
 [3] J. S. Trueblood, A. B. Sussman, D. O’Leary, and W. R. Holmes, “Financial constraint and perceptions of COVID-19,” Sci. Rep., vol. 13, no. 1, p. 3432, 2023.
 
-# Additional Submission Requirements
+# Additional Submission Requirements [add to this instead of creating a new one]
 
 | Name        | Proposal Contributions |
 | ----------- | ----------- |
