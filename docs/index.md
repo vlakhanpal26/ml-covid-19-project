@@ -41,14 +41,14 @@ Understanding this relationship is crucial for refining public health messaging,
 
 # Results and Discussion
 
-## Hierarchical Clustering##
+## Hierarchical Clustering
 [add image]
 
 The visualization provides us with possible natural groups in our dataset. Based on the dendrogram, the strongest natural groups appear to be either two or three clusters. 
 
 We performed hierarchical clustering with all the features and with MCA components. We found that using MCA components significantly improved the model’s performance as it removed noise from the data and made the distinction between the data points more apparent. 
 
-# Evaluation Metrics
+### Evaluation Metrics
 
 |               | Before MCA (k=2) | Before MCA (k=3) | After MCA (k=2) | After MCA (k=3) |
 |---------------|-------------------|------------------|-----------------|----------------|
@@ -57,10 +57,12 @@ We performed hierarchical clustering with all the features and with MCA componen
 | **Fowles Mallow Score**   | 0.459663          | 0.392232          | 0.482935        | 0.385412       |
 
 The Silhouette score measures separation and cohesion of clusters and ranges from [-1, 1]. A score of 1 indicates well-separated clusters with strong cohesion, while a score closer to -1 suggests poor clustering. Our silhouette score for two clusters is 0.29, indicating weak clustering. This could be due to poor feature selection, limiting the model’s ability to differentiate between groups, or too few samples, reducing the model’s ability to establish clear relationships within the data. 
+
 The Davies-Bouldin score measures how separated and compact the clusters are. A score of 0 means perfect separation and < 1 is ideal. Our score of 1.19 indicates decent compactness. When k=3, there was slightly worse cluster separation. This may be indicating that although the clustering is tight, the points in the clusters may not be closely related or there may be significant overlap between two groups. 
+
 This is likely the case because the Fowlkes-Mallow score – which quantifies similarity within clusters – is not very high at 0.48 for k=2 and 0.38 for k=3. Note that the score ranges from 0 to 1, with 1 indicating perfect clustering (high similarity within clusters and low similarity between clusters) and 0 indicating poor clustering. Interestingly enough, Fowlkes-Mallow score was lower for k=3 even though it appears that the data naturally grouped into three categories: not worried, somewhat worried, and very worried about COVID-19. This suggests we may need to reexamine our data to determine if, currently, the data better divides into 2 groups and what gaps exist that we may need to address.
 
-# Future Steps
+### Future Steps
 To improve the clustering, we may need to enhance the distinction within our data. We will experiment with decreasing/increasing the number of MCA components, which may result in improved feature selection. Additionally, will also implement SMOTE (Synthetic Minority Over-sampling Technique) to improve the quality and representativeness of the data by generating synthetic data points for any underrepresented classes, ensuring more balanced samples across all target labels. Finally, looking into other linkage methods for hierarchical clustering may also be beneficial. Currently, we are using Ward linkage, as it produces the most organized dendrogram, but testing other methods like complete and average linkage may reveal alternative natural groupings in the data
 
 
