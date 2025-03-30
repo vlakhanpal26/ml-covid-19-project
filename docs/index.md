@@ -232,11 +232,11 @@ According to the current literature, we expect those who are more financially st
 
 | Name        | Proposal Contributions |
 | ----------- | ----------- |
-| Riya        | Gantt chart, expected results, found dataset, set up GitHub, slides, GitHib Pages, Hierarchical Clustering       |
-| Vedika      | Gantt chart, Project Goals, Dataset, slides        |
-| Smera       | Introduction/Background, Problem Definition, GitHub pages, slides, Gantt chart, video        |
-| Alex        | Data pre-processing, ML algorithms, quantitative metrics, slides, video        |
-| Neeti       | Data pre-processing, ML algorithms, quantitative metrics, slides, video        |
+| Riya        | Gantt Chart, Expected Results, Found Dataset, Set Up GitHub, Slides, GitHub Pages, Hierarchical Clustering |
+| Vedika      | Gantt Chart, Project Goals, Dataset, Slides, Method Selection, One Hot Encoding, SVM, SVM Hyperparameter Tuning, SVM Visualization |
+| Smera       | Introduction/Background, Problem Definition, GitHub Pages, Slides, Gantt Chart, Video, MCA, MCA Visualizations And Analysis, SVM Visualizations And Analysis, Method Selection And Rationale, GitHub Repository Management |
+| Alex        | Data Pre-processing, ML Algorithms, Quantitative Metrics, Slides, Video, Data Cleaning, One Hot Encoding, GitHub Repository Management, Final Dataset Creation |
+| Neeti       | Data Pre-processing, ML Algorithms, Quantitative Metrics, Slides, Video, MCA, MCA Visualizations |
 
 ## Gantt Chart
 
