@@ -49,7 +49,7 @@ Understanding this relationship is crucial for refining public health messaging,
 
 We first applied the python mca method on the preprocessed dataset, and generated the following scree plot to visualize the amount of variance captured by each MCA component generated, in order to better understand the method’s performance:
 
-![scree_plot_mca](/assets/scree_plot.png)
+![scree_plot_mca](assets/scree_plot.png)
 
 As expected, the first 10-15 components capture the majority of the variance in our dataset. As mentioned above, we then tested out different variance retention values, and settled on retaining 75% of the variance, which corresponds to 11 MCA components as this value provided an adequate balance between preserving variance yet reducing feature dimensionality as much as possible. We then generated the following heat map to display the correlations between each MCA component and the original feature set:
 
