@@ -37,7 +37,7 @@ Understanding this relationship is crucial for refining public health messaging,
   - How: We used the scipy.cluster.hierarchy package to apply hierarchical clustering and visualize the results with a dendrogram. After clustering, we “cut” the dendrogram into three clusters, given we have three expected perception classes (not worried, somewhat worried, or very worried about COVID-19). This clustering helped us understand the structure of the data and could inform how we distinguish these categories.
 2. **SVMs**
   - What & Why: SVM is a powerful classifier that finds the hyperplane that best separates the classes in high-dimensional spaces. We chose SVM because it performs well with high-dimensional data and complex feature spaces. SVM maximizes the margin between classes, which helps with generalization, especially in cases like ours where there might be complex decision boundaries due to diverse perceptions of COVID-19. Additionally, SVM is robust to overfitting, which is important given our limited sample size, and it can be regularized if necessary to improve performance.
--   How: We implemented SVM using the sklearn.svm.SVC function. The model was trained on the data both with and without MCA applied,andthe SVM classifier was then used to predict the perception of COVID-19.
+  - How: We implemented SVM using the sklearn.svm.SVC function. The model was trained on the data both with and without MCA applied,andthe SVM classifier was then used to predict the perception of COVID-19.
 3. **Logistic Regression** (To be implemented)
   - What & Why: Logistic regression is a simple and effective classification algorithm that models the probability of an event occurring using the sigmoid function. We chose logistic regression as a starting point due to its simplicity and training speed, making it a good baseline model for comparison with more complex methods. It is particularly useful for multi-class classification and also provides interpretable coefficients, helping us understand the impact of each feature on the final prediction. 
 -   How: We plan to implement logistic regression using sklearn.linear_model.LogisticRegression, applying softmax and cross-entropy loss to handle multi-class classification. Each category will be treated as a separate class, and the model will output probabilities for each class, allowing us to determine the final predicted category based on the highest probability.
@@ -45,14 +45,16 @@ Understanding this relationship is crucial for refining public health messaging,
 
 # Results and Discussion
 
-## Multiple Correspondence Analysis (MCA)
+## Multiple Correspondence Analysis (MCA) [better quality images!]
 
 We first applied the python mca method on the preprocessed dataset, and generated the following scree plot to visualize the amount of variance captured by each MCA component generated, in order to better understand the method’s performance:
 
 ![scree_plot_mca](scree_plot.png)
+
 As expected, the first 10-15 components capture the majority of the variance in our dataset. As mentioned above, we then tested out different variance retention values, and settled on retaining 75% of the variance, which corresponds to 11 MCA components as this value provided an adequate balance between preserving variance yet reducing feature dimensionality as much as possible. We then generated the following heat map to display the correlations between each MCA component and the original feature set:
 
 ![feat_cont](mca_1.png)
+
 In order to make the heat map more readable, we decided to filter it to display only the top 2 and the bottom 2 contributors to each MCA component, to highlight only the most impactful features for each:
 
 ![feat_cont_gen](mca_2.png)
