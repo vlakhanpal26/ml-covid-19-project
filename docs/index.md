@@ -53,21 +53,21 @@ We first applied the python mca method on the preprocessed dataset, and generate
 
 As expected, the first 10-15 components capture the majority of the variance in our dataset. As mentioned above, we then tested out different variance retention values, and settled on retaining 75% of the variance, which corresponds to 11 MCA components as this value provided an adequate balance between preserving variance yet reducing feature dimensionality as much as possible. We then generated the following heat map to display the correlations between each MCA component and the original feature set:
 
-![feat_cont](/assets/mca_1.png)
+![feat_cont](assets/mca_1.png)
 
 In order to make the heat map more readable, we decided to filter it to display only the top 2 and the bottom 2 contributors to each MCA component, to highlight only the most impactful features for each:
 
-![feat_cont_gen](/assets/mca_2.png)
+![feat_cont_gen](assets/mca_2.png)
 
 Lastly, to make feature identification even simpler, we plotted graphs for each MCA component highlighting the top 5 features contributing to them. In the figure, red represents a positive contribution and blue represents a negative contribution:
 
-![each_mca_comp](/assets/mca_3.png)
+![each_mca_comp](assets/mca_3.png)
 
 These graphs will be used to analyze results from the models, to identify which features correspond to which MCA components.
 
 
 ## Hierarchical Clustering
-![Dendrogram](/assets/hclustering.png)
+![Dendrogram](assets/hclustering.png)
 
 The visualization provides us with possible natural groups in our dataset. Based on the dendrogram, the strongest natural groups appear to be either two or three clusters. 
 
@@ -140,7 +140,7 @@ _Class 2: This is all an overreaction. The disease is not that serious.  We shou
 </tr>
 </table>
 
-![multi_class_roc_curve](/assets/image_1.png)
+![multi_class_roc_curve](assets/image_1.png)
 
 Accuracy reflects the overall percentage of correct predictions, with 56.0% indicating moderate model performance.
 
@@ -187,7 +187,7 @@ To explore potential improvements in the SVM model through feature reduction, we
 </tr>
 </table>
 
-![multi_class_roc_curve](/assets/image_2.png)
+![multi_class_roc_curve](assets/image_2.png)
 
 The analysis reveals that the SVM model trained on the MCA-transformed data shows moderate improvement over the non-MCA model. The accuracy increased by 2%, from 56.0% to 58.0%, indicating a slight overall improvement in performance.
 
@@ -202,7 +202,7 @@ Overall, feature reduction through MCA shows some improvement in results. While 
 ### Permutation Importance of MCA Components
 [ADD INFORMATION]
 
-![perm_imp_mca](/assets/image_3.png)
+![perm_imp_mca](assets/image_3.png)
 
 
 ## Project Goals
