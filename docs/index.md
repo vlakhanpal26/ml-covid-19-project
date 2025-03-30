@@ -49,17 +49,17 @@ Understanding this relationship is crucial for refining public health messaging,
 
 We first applied the python mca method on the preprocessed dataset, and generated the following scree plot to visualize the amount of variance captured by each MCA component generated, in order to better understand the method’s performance:
 
-![scree_plot_mca]{}
+![scree_plot_mca]{scree_plot.png}
 As expected, the first 10-15 components capture the majority of the variance in our dataset. As mentioned above, we then tested out different variance retention values, and settled on retaining 75% of the variance, which corresponds to 11 MCA components as this value provided an adequate balance between preserving variance yet reducing feature dimensionality as much as possible. We then generated the following heat map to display the correlations between each MCA component and the original feature set:
 
-![feat_cont]{}
+![feat_cont]{mca_1.png}
 In order to make the heat map more readable, we decided to filter it to display only the top 2 and the bottom 2 contributors to each MCA component, to highlight only the most impactful features for each:
 
-![feat_cont_gen]{}
+![feat_cont_gen]{mca_2.png}
 
 Lastly, to make feature identification even simpler, we plotted graphs for each MCA component highlighting the top 5 features contributing to them. In the figure, red represents a positive contribution and blue represents a negative contribution:
 
-![each_mca_comp]{}
+![each_mca_comp]{mca_3.png}
 
 These graphs will be used to analyze results from the models, to identify which features correspond to which MCA components.
 
@@ -124,7 +124,7 @@ _Class 2: This is all an overreaction. The disease is not that serious.  We shou
 | Macro-average AUC    | 0.67   |
 | Micro-average AUC    | 0.76   |
 
-![multi_class_roc_curve]{}
+![multi_class_roc_curve]{image_1.png}
 Accuracy reflects the overall percentage of correct predictions, with 56.0% indicating moderate model performance.
 
 The F1 score – capturing both the model’s ability to predict classes correctly and avoid missing instances that should have been classified – ranges from 0 to 1, with 1 being perfect and 0 indicating no correct classifications. The Macro F1 Score of 0.41 suggests that the model’s ability to balance precision and recall across all classes is limited, particularly for underrepresented classes. To account for class imbalances, the weighted average F1 score of 0.50 offers a more balanced view of the model’s performance, suggesting an improvement over the macro average, though there is still significant room for refinement. Looking at the individual classes, the precision, recall, and F1 scores reveal mixed performance: Class 0 performed the best with a precision of 0.57, recall of 0.90, and F1 score of 0.70. Class 1 exhibited significant challenges (precision: 0.39, recall: 0.12, F1 score: 0.18), indicating that the model struggled to correctly identify this class. Class 2 had higher precision (0.71) but a much lower recall (0.24), suggesting that the model does well in predicting Class 2 when it makes predictions (i.e., good true positive rate), but misses many instances of Class 2 (i.e., a high false negative rate).
@@ -155,7 +155,7 @@ To explore potential improvements in the SVM model through feature reduction, we
 | Macro-average AUC    | 0.70   |
 | Micro-average AUC    | 0.77   |
 
-![multi_class_roc_curve]{}
+![multi_class_roc_curve]{image_2.png}
 The analysis reveals that the SVM model trained on the MCA-transformed data shows moderate improvement over the non-MCA model. The accuracy increased by 2%, from 56.0% to 58.0%, indicating a slight overall improvement in performance.
 
 The Macro F1 Score increased from 0.41 to 0.44, suggesting a modest improvement in balancing precision and recall across all classes, though it still indicates challenges with class imbalance. To account for the potentially uneven distribution of classes, the weighted average F1 score also increased slightly, from 0.50 to 0.52, reflecting a more balanced performance across the classes.
@@ -169,7 +169,7 @@ Overall, feature reduction through MCA shows some improvement in results. While 
 ### Permutation Importance of MCA Components
 [ADD INFORMATION]
 
-![perm_imp_mca]{}
+![perm_imp_mca]{image_3.png}
 
 
 
