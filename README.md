@@ -10,6 +10,7 @@
 - /Codes/mca.ipynb: Code for applying Multiple Correspondence Analysis (MCA) to the data for dimensionality reduction
 - /Codes/h_clustering.ipynb: Hierarchical clustering code for clustering the data and generating dendrograms
 - /Codes/second_half_ohe.ipynb: Data cleaning script, including one-hot encoding, for the second half of the columns
+
 /Data/: Directory for all data/csv files
 - /Data/Rawdata.csv: Raw survey data, unprocessed
 - /Data/final_df.csv: Combined one-hot encoded data with all columns except the target variable
