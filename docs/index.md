@@ -228,11 +228,11 @@ According to the current literature, we expect those who are more financially st
 
 [3] J. S. Trueblood, A. B. Sussman, D. O’Leary, and W. R. Holmes, “Financial constraint and perceptions of COVID-19,” Sci. Rep., vol. 13, no. 1, p. 3432, 2023.
 
-# Additional Submission Requirements [add to this instead of creating a new one]
+# Additional Submission Requirements
 
 | Name        | Proposal Contributions |
 | ----------- | ----------- |
-| Riya        | Gantt Chart, Expected Results, Found Dataset, Set Up GitHub, Slides, GitHub Pages, Hierarchical Clustering |
+| Riya        | Gantt Chart, Expected Results, Found Dataset, Set Up GitHub, Slides, GitHub Pages, Hierarchical Clustering, Hierarchical Clustering Visualization |
 | Vedika      | Gantt Chart, Project Goals, Dataset, Slides, Method Selection, One Hot Encoding, SVM, SVM Hyperparameter Tuning, SVM Visualization |
 | Smera       | Introduction/Background, Problem Definition, GitHub Pages, Slides, Gantt Chart, Video, MCA, MCA Visualizations And Analysis, SVM Visualizations And Analysis, Method Selection And Rationale, GitHub Repository Management |
 | Alex        | Data Pre-processing, ML Algorithms, Quantitative Metrics, Slides, Video, Data Cleaning, One Hot Encoding, GitHub Repository Management, Final Dataset Creation |
