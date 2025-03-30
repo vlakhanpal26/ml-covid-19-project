@@ -138,25 +138,6 @@ _Class 2: This is all an overreaction. The disease is not that serious.  We shou
 </tr>
 </table>
 
-
-#### Classification Report
-| Class    | Precision | Recall | F1 Score | Support |
-|----------|-----------|--------|----------|---------|
-| Class 0  | 0.57      | 0.90   | 0.70     | 132     |
-| Class 1  | 0.39      | 0.12   | 0.18     | 60      |
-| Class 2  | 0.71      | 0.24   | 0.35     | 51      |
-| **Macro Avg**  | 0.56      | 0.42   | 0.41     | 243     |
-| **Weighted Avg**| 0.55      | 0.57   | 0.50     | 243     |
-
-#### AUC Metrics
-| Metric               | Value  |
-|----------------------|--------|
-| Class 0 AUC          | 0.61   |
-| Class 1 AUC          | 0.69   |
-| Class 2 AUC          | 0.74   |
-| Macro-average AUC    | 0.67   |
-| Micro-average AUC    | 0.76   |
-
 ![multi_class_roc_curve](image_1.png)
 
 Accuracy reflects the overall percentage of correct predictions, with 56.0% indicating moderate model performance.
@@ -171,7 +152,16 @@ The ROC curve visualizes these results by showing the trade-offs between the Tru
 
 To explore potential improvements in the SVM model through feature reduction, we trained another SVM classifier using the MCA components, which reduced the feature space from 84 to 11. We calculated the same metrics in this analysis, and key quantitative results include a test accuracy of 58.0%, a Macro F1 Score of 0.44, and a Macro ROC AUC of 0.70. The complete breakdown of our metrics is included in the tables and ROC-AUC plot below:
 
-#### Classification Report
+### **Model Evaluation Report**
+
+<table>
+<tr>
+<th>Classification Report</th>
+<th>AUC Metrics</th>
+</tr>
+<tr>
+<td>
+
 | Class        | Precision | Recall | F1 Score | Support |
 |--------------|-----------|--------|----------|---------|
 | Class 0      | 0.58      | 0.92   | 0.71     | 130     |
@@ -180,7 +170,9 @@ To explore potential improvements in the SVM model through feature reduction, we
 | **Macro Avg**| 0.61      | 0.44   | 0.44     | 243     |
 | **Weighted Avg** | 0.60  | 0.58   | 0.52     | 243     |
 
-#### AUC Metrics
+</td>
+<td>
+
 | Metric               | Value  |
 |----------------------|--------|
 | Class 0 AUC          | 0.65   |
@@ -189,7 +181,12 @@ To explore potential improvements in the SVM model through feature reduction, we
 | Macro-average AUC    | 0.70   |
 | Micro-average AUC    | 0.77   |
 
+</td>
+</tr>
+</table>
+
 ![multi_class_roc_curve](image_2.png)
+
 The analysis reveals that the SVM model trained on the MCA-transformed data shows moderate improvement over the non-MCA model. The accuracy increased by 2%, from 56.0% to 58.0%, indicating a slight overall improvement in performance.
 
 The Macro F1 Score increased from 0.41 to 0.44, suggesting a modest improvement in balancing precision and recall across all classes, though it still indicates challenges with class imbalance. To account for the potentially uneven distribution of classes, the weighted average F1 score also increased slightly, from 0.50 to 0.52, reflecting a more balanced performance across the classes.
