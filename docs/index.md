@@ -205,13 +205,6 @@ Overall, feature reduction through MCA shows some improvement in results. While 
 ![perm_imp_mca](/assets/image_3.png)
 
 
-
-
-## Quantitative Metrics [probably remove this]
-1. **F1-score** is particularly valuable when classes are imbalanced because it balances the trade-off between precision and recall. We aim to have an F1 score close to 1. 
-2. **AUROC** measures how well the model ranks or separates the different classes across different thresholds, and it works well for multi-category classification and imbalanced data. AUROC of 0.5 indicates random guessing, while 1.0 indicates perfect discrimination. We aim to have an AUROC of near 1. 
-3. **Silhouette** measures how well separated different clusters are and how cohesive points within the same clusters are, and works well for smaller datasets, like ours. We plan to use this metric along with the k-means model. We expect to have well clustered results, meaning we expect a score close to 1.
-
 ## Project Goals
 If the model performs well, it will confirm that financial status is a robust indicator of COVID-19 attitudes and could catalyze transformative data-driven public health interventions that are scalable and can pave the way for policy shifts.
 
@@ -240,8 +233,9 @@ According to the current literature, we expect those who are more financially st
 
 ## Gantt Chart
 
-For a closer look at our Gantt Chart, please visit our [Google Sheet]([https://docs.google.com/spreadsheets/d/1sjFytte-GPOq9NZwx4IS6aAhD6E0P-i3/edit?usp=sharing&ouid=107485642343437268493&rtpof=true&sd=true](https://docs.google.com/spreadsheets/d/1E1p70RDD56d0I94hZAmpB6Yi8sk8Odf7/edit?usp=sharing&ouid=103694429117780372609&rtpof=true&sd=true). 
-![Gantt Chart](/assets/midterm_gc.png){: .gantt-img }
+For a closer look at our Gantt Chart, please visit our [Google Sheet](https://docs.google.com/spreadsheets/d/1E1p70RDD56d0I94hZAmpB6Yi8sk8Odf7/edit?usp=sharing&ouid=103694429117780372609&rtpof=true&sd=true).
+![Ganett Chart](assets/midterm_gc.png)
+
 
 ## Video Presentation
 You can view our video presentation on [YouTube](https://youtu.be/MDyM2xItiBo). Our presentation is also available on [Google Slides](https://docs.google.com/presentation/d/1B2bkujqyc6Nb2YeeNmBzmpjJ3HGh5ZLjmKWzUqO1b1s/edit?usp=sharing).
