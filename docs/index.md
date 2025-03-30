@@ -106,6 +106,39 @@ _Class 1: The disease is a large threat to the health of the nation that will fo
 
 _Class 2: This is all an overreaction. The disease is not that serious.  We should relax social distancing measure right away._
 
+
+<table>
+<tr>
+<th>Classification Report</th>
+<th>AUC Metrics</th>
+</tr>
+<tr>
+<td>
+
+| Class    | Precision | Recall | F1 Score | Support |
+|----------|-----------|--------|----------|---------|
+| Class 0  | 0.57      | 0.90   | 0.70     | 132     |
+| Class 1  | 0.39      | 0.12   | 0.18     | 60      |
+| Class 2  | 0.71      | 0.24   | 0.35     | 51      |
+| **Macro Avg**  | 0.56      | 0.42   | 0.41     | 243     |
+| **Weighted Avg**| 0.55      | 0.57   | 0.50     | 243     |
+
+</td>
+<td>
+
+| Metric               | Value  |
+|----------------------|--------|
+| Class 0 AUC          | 0.61   |
+| Class 1 AUC          | 0.69   |
+| Class 2 AUC          | 0.74   |
+| Macro-average AUC    | 0.67   |
+| Micro-average AUC    | 0.76   |
+
+</td>
+</tr>
+</table>
+
+
 #### Classification Report
 | Class    | Precision | Recall | F1 Score | Support |
 |----------|-----------|--------|----------|---------|
@@ -125,6 +158,7 @@ _Class 2: This is all an overreaction. The disease is not that serious.  We shou
 | Micro-average AUC    | 0.76   |
 
 ![multi_class_roc_curve](image_1.png)
+
 Accuracy reflects the overall percentage of correct predictions, with 56.0% indicating moderate model performance.
 
 The F1 score – capturing both the model’s ability to predict classes correctly and avoid missing instances that should have been classified – ranges from 0 to 1, with 1 being perfect and 0 indicating no correct classifications. The Macro F1 Score of 0.41 suggests that the model’s ability to balance precision and recall across all classes is limited, particularly for underrepresented classes. To account for class imbalances, the weighted average F1 score of 0.50 offers a more balanced view of the model’s performance, suggesting an improvement over the macro average, though there is still significant room for refinement. Looking at the individual classes, the precision, recall, and F1 scores reveal mixed performance: Class 0 performed the best with a precision of 0.57, recall of 0.90, and F1 score of 0.70. Class 1 exhibited significant challenges (precision: 0.39, recall: 0.12, F1 score: 0.18), indicating that the model struggled to correctly identify this class. Class 2 had higher precision (0.71) but a much lower recall (0.24), suggesting that the model does well in predicting Class 2 when it makes predictions (i.e., good true positive rate), but misses many instances of Class 2 (i.e., a high false negative rate).
