@@ -234,7 +234,8 @@ According to the current literature, we expect those who are more financially st
 ## Gantt Chart
 
 For a closer look at our Gantt Chart, please visit our [Google Sheet]([https://docs.google.com/spreadsheets/d/1sjFytte-GPOq9NZwx4IS6aAhD6E0P-i3/edit?usp=sharing&ouid=107485642343437268493&rtpof=true&sd=true](https://docs.google.com/spreadsheets/d/1E1p70RDD56d0I94hZAmpB6Yi8sk8Odf7/edit?usp=sharing&ouid=103694429117780372609&rtpof=true&sd=true). 
-![Gantt Chart](/assets/midterm_gc.png){: .gantt-img }
+![Ganett Chart](assets/midterm_gc.png)
+
 
 ## Video Presentation
 You can view our video presentation on [YouTube](https://youtu.be/MDyM2xItiBo). Our presentation is also available on [Google Slides](https://docs.google.com/presentation/d/1B2bkujqyc6Nb2YeeNmBzmpjJ3HGh5ZLjmKWzUqO1b1s/edit?usp=sharing).
