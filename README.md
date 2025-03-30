@@ -1,5 +1,26 @@
 # CS 7641 Group 16 Covid-19 Project
 
+## GitHub Repository Guide
+
+/Codes/: Directory for all models and their evals/visualizations
+- /Codes/SVM_mca-3.ipynb: SVM model code applied to the data after the MCA transformation
+- /Codes/SVM_rawdata.ipynb: SVM model code applied to the non-MCA transformed data
+- /Codes/Data_cleaning.ipynb: Data cleaning script, including one-hot encoding, for the first half of the columns
+- /Codes/clusters: Contains predicted clusters for hierarchical clustering with k=3, used for the Fowlkes-Mallow score evaluation
+- /Codes/mca.ipynb: Code for applying Multiple Correspondence Analysis (MCA) to the data for dimensionality reduction
+- /Codes/h_clustering.ipynb: Hierarchical clustering code for clustering the data and generating dendrograms
+- /Codes/second_half_ohe.ipynb: Data cleaning script, including one-hot encoding, for the second half of the columns
+/Data/: Directory for all data/csv files
+- /Data/Rawdata.csv: Raw survey data, unprocessed
+- /Data/final_df.csv: Combined one-hot encoded data with all columns except the target variable
+- /Data/final_df_with_target.csv: Combined one-hot encoded data with all columns, including the target variable
+- /Data/first_half_ohe.csv: One-hot encoded data with the first half of the columns
+- /Data/mca_components.csv: Data exported after applying MCA, where the features are reduced to 11 MCA components
+- /Data/second_half_ohe.csv: One-hot encoded data with the second half of the columns
+
+
+
+
 ## GitHub Pages Guidance
 
 ### Running the Docker Container
