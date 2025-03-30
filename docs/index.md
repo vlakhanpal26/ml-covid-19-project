@@ -27,7 +27,7 @@ Understanding this relationship is crucial for refining public health messaging,
   - What & Why: One-hot encoding is used to convert categorical variables into numerical form. It creates binary columns for each category, removing any ordinality in the data. This is necessary because machine learning algorithms generally require numerical input and cannot handle categorical variables directly without assuming any inherent ranking or order between categories, which could introduce bias. For our data we used one-hot encoding such that say if a survey question provides multiple options for financial status (e.g., “employed”, “unemployed”, “student”), one-hot encoding transforms these options into separate columns, each representing a choice with a binary value (1 for selected, 0 for not selected).
   - How: We used Pandas to apply one-hot encoding, editing the survey data manually where appropriate by assigning columns for possible responses. For example, when encoding birth year data, we grouped respondents into age categories based on their age in 2021 (e.g., “teenager,” “adult,” “senior”) to reduce the number of unique values. This preprocessing ensured the data was transformed into a numerical format compatible with machine learning models.
 2. **Multiple Correspondence Analysis (MCA)**
-  - What & Why: MCA is a dimensionality reduction technique, similar to PCA, but better suited for categorical data. We used MCA because we had 84 initial features and only 1211 rows of data, and having so many features with relatively few samples could lead to overfitting. Applying MCA enabled us to reduce the number of features while maintaining a significant portion of the original variance, which makes the model more generalizable and avoids overfitting without losing too much information.
+  - What & Why: MCA is a dimensionality reduction technique, similar to PCA, but better suited for categorical data. We used MCA because we had 84 initial features and only 1211 rows of data, and having so many features with relatively few samples could lead to overfitting. Applying MCA enables us to reduce the number of features while maintaining a significant portion of the original variance, which makes the model more generalizable and avoids overfitting without losing too much information.
   - How: We applied the MCA technique using the mca.MCA function from the MCA Python package. The feature reduction process took the original 84 features and compressed them into 11, preserving 75% of the original variance and aligning with the 10x rule (samples should be at least 10 times the number of features).
 
 
@@ -47,23 +47,25 @@ Understanding this relationship is crucial for refining public health messaging,
 
 ## Multiple Correspondence Analysis (MCA) [better quality images!]
 
-We first applied the python mca method on the preprocessed dataset, and generated the following scree plot to visualize the amount of variance captured by each MCA component generated, in order to better understand the method’s performance:
+Given our data began with 84 features and only 1211 samples, we chose to apply the mca.MCA method to the preprocessed dataset to reduce dimensionality and identify underlying patterns in the categorical data. The following scree plot was generated to visualize how much variance is captured by each MCA component, helping us evaluate how effectively the transformation summarizes the original data:
 
 ![scree_plot_mca](assets/scree_plot.png)
 
-As expected, the first 10-15 components capture the majority of the variance in our dataset. As mentioned above, we then tested out different variance retention values, and settled on retaining 75% of the variance, which corresponds to 11 MCA components as this value provided an adequate balance between preserving variance yet reducing feature dimensionality as much as possible. We then generated the following heat map to display the correlations between each MCA component and the original feature set:
+As expected, the first 10–15 components capture the majority of the variance in our dataset, as shown in the scree plot. To determine how many components to retain, we experimented with different variance thresholds and ultimately chose to preserve 75% of the total variance because this threshold corresponds to retaining 11 MCA components, adhering to the 10x rule, which recommends having at least 10 times as many data samples as features—in our case, with roughly 1,200 samples, 11 features was a suitable upper limit. This choice aims to provide a strong balance between preserving informative structure in the data while reducing feature dimensionality. 
+
+We then generated the following heat map to interpret the correlations between each MCA component and the original feature set:
 
 ![feat_cont](assets/mca_1.png)
 
-In order to make the heat map more readable, we decided to filter it to display only the top 2 and the bottom 2 contributors to each MCA component, to highlight only the most impactful features for each:
+As indicated by the legend, darker red values represent strong positive correlations between features and MCA components, while darker blue values indicate strong negative correlations. Given the large number of features (84) we filtered the heatmap to show only the top two and bottom two contributing features for each MCA component. This helped improve readability and allowed us to focus on the most impactful relationships without overwhelming the visualization.
 
 ![feat_cont_gen](assets/mca_2.png)
 
-Lastly, to make feature identification even simpler, we plotted graphs for each MCA component highlighting the top 5 features contributing to them. In the figure, red represents a positive contribution and blue represents a negative contribution:
+Lastly, we also plotted bar charts for each MCA component, highlighting the top five contributing features. This was done to better visualize which original survey variables had the greatest influence on each component. In the figure, red bars represent positive contributions and blue bars represent negative contributions, consistent with the color scheme used in the earlier heatmap.
 
 ![each_mca_comp](assets/mca_3.png)
 
-These graphs will be used to analyze results from the models, to identify which features correspond to which MCA components.
+On their own, these visualizations simply reveal how features group within components, which offers limited insight. However, our intention was to revisit these graphs after identifying which MCA components significantly impacted model performance. This allowed us to trace meaningful model behavior back to real-world features. For example, we expand on the interpretation of specific components in depth within our SVM analysis below.
 
 
 ## Hierarchical Clustering
