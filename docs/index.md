@@ -35,17 +35,17 @@ Understanding this relationship is crucial for refining public health messaging,
 1. **Hierarchical Clustering**
   - What & Why: Hierarchical clustering is an unsupervised learning technique that groups data points based on similarity, producing a tree-like structure called a dendrogram. Although our target variable has three predefined labels, this method helps us explore whether the data naturally clusters into three distinct groups, as expected, or whether there are more or fewer groupings. By identifying the potential number of natural clusters that emerge, we can gain insights into how individuals’ financial circumstances correlate with their perception of COVID-19 and better understand the separability or overlap between the groups. This can help inform future decisions for data preprocessing, feature engineering, or model selection/design.
   - How: We used the scipy.cluster.hierarchy package to apply hierarchical clustering and visualize the results with a dendrogram. After clustering, we “cut” the dendrogram into three clusters, given we have three expected perception classes (not worried, somewhat worried, or very worried about COVID-19). This clustering helped us understand the structure of the data and could inform how we distinguish these categories.
-2. **SVMs**
+2. **Support Vector Machine (SVM)**
   - What & Why: SVM is a powerful classifier that finds the hyperplane that best separates the classes in high-dimensional spaces. We chose SVM because it performs well with high-dimensional data and complex feature spaces. SVM maximizes the margin between classes, which helps with generalization, especially in cases like ours where there might be complex decision boundaries due to diverse perceptions of COVID-19. Additionally, SVM is robust to overfitting, which is important given our limited sample size, and it can be regularized if necessary to improve performance.
   - How: We implemented SVM using the sklearn.svm.SVC function. The model was trained on the data both with and without MCA applied,andthe SVM classifier was then used to predict the perception of COVID-19.
-3. **Logistic Regression** (To be implemented)
+3. **Logistic Regression** (To Be Implemented)
   - What & Why: Logistic regression is a simple and effective classification algorithm that models the probability of an event occurring using the sigmoid function. We chose logistic regression as a starting point due to its simplicity and training speed, making it a good baseline model for comparison with more complex methods. It is particularly useful for multi-class classification and also provides interpretable coefficients, helping us understand the impact of each feature on the final prediction. 
 -   How: We plan to implement logistic regression using sklearn.linear_model.LogisticRegression, applying softmax and cross-entropy loss to handle multi-class classification. Each category will be treated as a separate class, and the model will output probabilities for each class, allowing us to determine the final predicted category based on the highest probability.
 
 
 # Results and Discussion
 
-## Multiple Correspondence Analysis (MCA) [better quality images!]
+## Multiple Correspondence Analysis (MCA)
 
 Given our data began with 84 features and only 1211 samples, we chose to apply the mca.MCA method to the preprocessed dataset to reduce dimensionality and identify underlying patterns in the categorical data. The following scree plot was generated to visualize how much variance is captured by each MCA component, helping us evaluate how effectively the transformation summarizes the original data:
 
@@ -104,20 +104,14 @@ For hyperparameter optimization, we used GridSearchCV, which exhaustively search
 
 The final SVM model was evaluated using standard accuracy metrics and ROC-AUC curves to assess its performance on the test set. Key quantitative metrics from our evaluation include a test accuracy of 56.0%, a Macro F1 Score of 0.41, and a Macro ROC AUC of 0.67. The complete breakdown of our metrics is included in the tables and ROC-AUC plot below:
 
+#### Legend
 _Class 0: Coronavirus is a serious illness and we should continue social distancing measures until we can safely relax them, but try to re-open as much as possible as soon as it is reasonably safe._
 
 _Class 1: The disease is a large threat to the health of the nation that will force unconscionable choices if we do not all act together to socially distance for as long as needed even if that means great personal sacrifice._
 
 _Class 2: This is all an overreaction. The disease is not that serious.  We should relax social distancing measure right away._
 
-
-<table>
-<tr>
-<th>Classification Report</th>
-<th>AUC Metrics</th>
-</tr>
-<tr>
-<td>
+#### Classification Report
 
 | Class    | Precision | Recall | F1 Score | Support |
 |----------|-----------|--------|----------|---------|
@@ -127,20 +121,16 @@ _Class 2: This is all an overreaction. The disease is not that serious.  We shou
 | **Macro Avg**  | 0.56      | 0.42   | 0.41     | 243     |
 | **Weighted Avg**| 0.55      | 0.57   | 0.50     | 243     |
 
-</td>
-<td>
+#### AUC Metrics
 
 | Metric               | Value  |
 |----------------------|--------|
 | Class 0 AUC          | 0.61   |
 | Class 1 AUC          | 0.69   |
 | Class 2 AUC          | 0.74   |
-| Macro-average AUC    | 0.67   |
-| Micro-average AUC    | 0.76   |
+| **Macro-average AUC**   | 0.67   |
+| **Micro-average AUC**    | 0.76   |
 
-</td>
-</tr>
-</table>
 
 ![multi_class_roc_curve](assets/image_1.png)
 
@@ -156,15 +146,7 @@ The ROC curve visualizes these results by showing the trade-offs between the Tru
 
 To explore potential improvements in the SVM model through feature reduction, we trained another SVM classifier using the MCA components, which reduced the feature space from 84 to 11. We calculated the same metrics in this analysis, and key quantitative results include a test accuracy of 58.0%, a Macro F1 Score of 0.44, and a Macro ROC AUC of 0.70. The complete breakdown of our metrics is included in the tables and ROC-AUC plot below:
 
-### **Model Evaluation Report**
-
-<table>
-<tr>
-<th>Classification Report</th>
-<th>AUC Metrics</th>
-</tr>
-<tr>
-<td>
+#### Classification Report
 
 | Class        | Precision | Recall | F1 Score | Support |
 |--------------|-----------|--------|----------|---------|
@@ -174,20 +156,15 @@ To explore potential improvements in the SVM model through feature reduction, we
 | **Macro Avg**| 0.61      | 0.44   | 0.44     | 243     |
 | **Weighted Avg** | 0.60  | 0.58   | 0.52     | 243     |
 
-</td>
-<td>
+#### AUC Metrics
 
 | Metric               | Value  |
 |----------------------|--------|
 | Class 0 AUC          | 0.65   |
 | Class 1 AUC          | 0.68   |
 | Class 2 AUC          | 0.76   |
-| Macro-average AUC    | 0.70   |
-| Micro-average AUC    | 0.77   |
-
-</td>
-</tr>
-</table>
+| **Macro-average AUC**    | 0.70   |
+| **Micro-average AUC**    | 0.77   |
 
 ![multi_class_roc_curve](assets/image_2.png)
 
