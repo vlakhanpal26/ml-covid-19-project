@@ -193,6 +193,54 @@ To understand what these MCA components represent in terms of the original featu
 
 ![perm_imp_mca](assets/image_3.png)
 
+## Random Forest
+
+<!-- HTML Prediction Viewer-->
+<h3>Prediction Viewer</h3>
+
+<!-- Center Body -->
+<div style="text-align: center;">
+  <!-- Dropdown -->
+  <select id="profileSelect" onchange="updateProfile()" style="padding: 6px; font-size: 16px;">
+    <option value="0">Wealthy, employer-insured, received stimulus and unemployment (Not Worried)</option>
+    <option value="2">Young, lost job and insurance, received stimulus and subsidized plan (Somewhat Worried)</option>
+    <option value="8">Low-income, on Medicaid, received no stimulus, meal insecure (Very Worried)</option>
+  </select>
+
+  <!-- Chart image, centered below dropdown -->
+  <div style="margin-top: 10px;">
+    <img id="chartImage" src="assets/sample0.png" width="500" style="display: block; margin: 0 auto;" />
+  </div>
+
+  <!-- Text profile, also centered -->
+  <p id="profileText" style="margin-top: 8px; font-size: 15px; color: #333;">
+    This sample represents a wealthy, middle-aged individual with employer-sponsored insurance and high satisfaction with healthcare affordability. Though they were furloughed, they received both a government check and unemployment benefits, and have access to food assistance, which likely offsets economic concerns.
+  </p>
+</div>
+
+<!-- Script -->
+<script>
+  const profiles = {
+    0: {
+      img: "assets/sample0.png",
+      text: "This sample represents a wealthy, middle-aged individual with employer-sponsored insurance and high satisfaction with healthcare affordability. Though they were furloughed, they received both a government check and unemployment benefits, and have access to food assistance, which likely offsets economic concerns and general worry regarding COVID-19."
+    },
+    2: {
+      img: "assets/sample2.png",
+      text: "This sample represents a young adult from a lower-middle class background who lost both their job and insurance and has recently visited a soup kitchen. However, they now have a subsidized marketplace plan, received a government check, and express no major concern about the broader economy, which may explain why their worry level is more moderate."
+    },
+    8: {
+      img: "assets/sample8.png",
+      text: "This sample represents an adult on Medicaid who was furloughed, receives no stimulus or unemployment, and reports meal insecurity, pregnancy, and low income ($20K–$50K annually). Despite being somewhat satisfied with their personal healthcare coverage, their financial instability and strong concern about worsening economic conditions likely drive high worry."
+    }
+  };
+
+  function updateProfile() {
+    const val = document.getElementById("profileSelect").value;
+    document.getElementById("chartImage").src = profiles[val].img;
+    document.getElementById("profileText").textContent = profiles[val].text;
+  }
+</script>
 
 ## Project Goals
 If the model performs well, it will confirm that financial status is a robust indicator of COVID-19 attitudes and could catalyze transformative data-driven public health interventions that are scalable and can pave the way for policy shifts.
