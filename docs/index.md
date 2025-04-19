@@ -29,18 +29,24 @@ Understanding this relationship is crucial for refining public health messaging,
 2. **Multiple Correspondence Analysis (MCA)**
   - What & Why: MCA is a dimensionality reduction technique, similar to PCA, but better suited for categorical data. We used MCA because we had 84 initial features and only 1211 rows of data, and having so many features with relatively few samples could lead to overfitting. Applying MCA enables us to reduce the number of features while maintaining a significant portion of the original variance, which makes the model more generalizable and avoids overfitting without losing too much information.
   - How: We applied the MCA technique using the mca.MCA function from the MCA Python package. The feature reduction process took the original 84 features and compressed them into 11, preserving 75% of the original variance and aligning with the 10x rule (samples should be at least 10 times the number of features).
-
+3. **Synthetic Minority Oversampling Technique (SMOTE)**
+- What & Why: SMOTE is used to address class imbalances for minority classes and promotes balanced learning and generalizability across all categories. SMOTE is crucial for multi-class classification to avoid uneven performance.
+- How: We used the SMOTE function from the imblean.over_sampling Python package. Before SMOTE there were 249, 649, and 313 data points for "Not worried", "Somewhat worried", and "Very worried" categories, respectively. After SMOTE, there were 649 data points in each category.
 
 ## ML Algorithms and Models
 1. **Hierarchical Clustering**
   - What & Why: Hierarchical clustering is an unsupervised learning technique that groups data points based on similarity, producing a tree-like structure called a dendrogram. Although our target variable has three predefined labels, this method helps us explore whether the data naturally clusters into three distinct groups, as expected, or whether there are more or fewer groupings. By identifying the potential number of natural clusters that emerge, we can gain insights into how individuals’ financial circumstances correlate with their perception of COVID-19 and better understand the separability or overlap between the groups. This can help inform future decisions for data preprocessing, feature engineering, or model selection/design.
   - How: We used the scipy.cluster.hierarchy package to apply hierarchical clustering and visualize the results with a dendrogram. After clustering, we “cut” the dendrogram into three clusters, given we have three expected perception classes (not worried, somewhat worried, or very worried about COVID-19). This clustering helped us understand the structure of the data and could inform how we distinguish these categories.
-2. **Support Vector Machine (SVM)**
-  - What & Why: SVM is a powerful classifier that finds the hyperplane that best separates the classes in high-dimensional spaces. We chose SVM because it performs well with high-dimensional data and complex feature spaces. SVM maximizes the margin between classes, which helps with generalization, especially in cases like ours where there might be complex decision boundaries due to diverse perceptions of COVID-19. Additionally, SVM is robust to overfitting, which is important given our limited sample size, and it can be regularized if necessary to improve performance.
-  - How: We implemented SVM using the sklearn.svm.SVC function. The model was trained on the data both with and without MCA applied,andthe SVM classifier was then used to predict the perception of COVID-19.
-3. **Logistic Regression** (To Be Implemented)
+2. **Logistic Regression**
   - What & Why: Logistic regression is a simple and effective classification algorithm that models the probability of an event occurring using the sigmoid function. We chose logistic regression as a starting point due to its simplicity and training speed, making it a good baseline model for comparison with more complex methods. It is particularly useful for multi-class classification and also provides interpretable coefficients, helping us understand the impact of each feature on the final prediction. 
 -   How: We plan to implement logistic regression using sklearn.linear_model.LogisticRegression, applying softmax and cross-entropy loss to handle multi-class classification. Each category will be treated as a separate class, and the model will output probabilities for each class, allowing us to determine the final predicted category based on the highest probability.
+3. **Support Vector Machine (SVM)**
+  - What & Why: SVM is a powerful classifier that finds the hyperplane that best separates the classes in high-dimensional spaces. We chose SVM because it performs well with high-dimensional data and complex feature spaces. SVM maximizes the margin between classes, which helps with generalization, especially in cases like ours where there might be complex decision boundaries due to diverse perceptions of COVID-19. Additionally, SVM is robust to overfitting, which is important given our limited sample size, and it can be regularized if necessary to improve performance.
+  - How: We implemented SVM using the sklearn.svm.SVC function. The model was trained on the data both with and without MCA applied,andthe SVM classifier was then used to predict the perception of COVID-19.
+4. ## Random Forest ##
+  - What & Why: Random forest is a supervised algorithm that aggregates predictions from ensemble of decisions tress to boost accuracy and limit overfitting. We chose random forest because it excels in capturing nonlinear relationships in high-dimensional data and can reveal relative feature importance across model, unlike our some of our previous models.
+  - How: We used the sklearn.ensemble.RandomForestClassifier function from the scikit-learn Python package and GridSearchCV to tune the hyperparameters via 5-fold cross-validation considering accuracy.
+
 
 
 # Results and Discussion
@@ -67,6 +73,7 @@ Lastly, we also plotted bar charts for each MCA component, highlighting the top 
 
 On their own, these visualizations simply reveal how features group within components, which offers limited insight. However, our intention was to revisit these graphs after identifying which MCA components significantly impacted model performance. This allowed us to trace meaningful model behavior back to real-world features. For example, we expand on the interpretation of specific components in depth within our SVM analysis below.
 
+## TODO: MCA for 75% and 95 variane preserved, meantion this ##
 
 ## Hierarchical Clustering
 ![Dendrogram](assets/hclustering.png)
@@ -91,6 +98,10 @@ This is likely the case because the Fowlkes-Mallow score – which quantifies si
 
 ### Future Steps
 To improve the clustering, we may need to enhance the distinction within our data. We will experiment with decreasing/increasing the number of MCA components, which may result in improved feature selection. Additionally, will also implement SMOTE (Synthetic Minority Over-sampling Technique) to improve the quality and representativeness of the data by generating synthetic data points for any underrepresented classes, ensuring more balanced samples across all target labels. Finally, looking into other linkage methods for hierarchical clustering may also be beneficial. Currently, we are using Ward linkage, as it produces the most organized dendrogram, but testing other methods like complete and average linkage may reveal alternative natural groupings in the data
+
+## Logistic Regression ##
+
+
 
 
 ## Support Vector Machine (SVM)
@@ -192,8 +203,6 @@ To understand what these MCA components represent in terms of the original featu
 ​​In summary, this analysis of MCA component importance highlights which latent feature combinations are most predictive of COVID-19 perception and which contribute little or introduce noise. Components like X1 and X2 captured clear, interpretable profiles – such as older individuals with healthcare concerns or economically vulnerable adults – that aligned with strong model performance. In contrast, X7, X3, and X10 included overlapping but ambiguously combined features that lacked clear directional signals, limiting their utility. Moving forward, these insights may help inform future feature engineering and dimensionality reduction decisions. We plan to continue leveraging our MCA components and apply these findings to additional models, such as logistic regression, to further improve performance and interpretability.
 
 ![perm_imp_mca](assets/image_3.png)
-
-## Random Forest
 
 <!-- HTML Prediction Viewer-->
 <h3>Prediction Viewer</h3>
