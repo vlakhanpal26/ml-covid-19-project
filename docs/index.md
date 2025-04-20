@@ -138,13 +138,15 @@ To explore potential groupings within the data, we applied hierarchical clusteri
 
 Below are the dendrograms for the raw data, SMOTE data, and MCA(75) + SMOTE data, respectively . Note that the overal structure of the dendrograms did not change drastically. 
 
-![hgram_raw_final](assets/hgram_raw_final.png) ![hgram_raw_final](assets/hgram_smote_final.png) ![hgram_mca_final](assets/hgram_mca_final.png)
+#### Raw Data
+![hgram_raw_final](assets/hgram_raw_final.png) 
+#### SMOTE Data
+![hgram_raw_final](assets/hgram_smote_final.png) 
+#### SMOTE + MCA Data
+![hgram_mca_smote_final](assets/hgram_mca_smote_final.png)
 
 
-[INSERT THREE DENDROGRAMS]
-
-Based on the dendrograms, we observed that the strongest natural groupings seem to fall into either two or three clusters. 
-
+Based on the dendrograms, we observed that the strongest natural groupings seem to fall into either two or three clusters. We compare the Silhouette score, Davies-Bouldin score, Fowlkes Mallow score, and Adjusted Random Index of all five models below to identify how different preprocessing methods impacted the clusterings and determine the best performing models. 
 
 <table cellspacing="0" cellpadding="6">
   <thead>
@@ -223,7 +225,6 @@ Based on the dendrograms, we observed that the strongest natural groupings seem 
 </table>
 
 
-
 Our silhouette score for two clusters and three clusters was 0.0837 and 0.0728, respectively. Such low silhouette scores indicate extremely weak clustering although k=2 was marginally better, suggesting that the data may more naturally divide into two groups rather than three. For k=2, the Davies-Bouldin score was 3.096, indicating decent compactness. When k=3, there was marginally better cluster separation at 3.597. The Fowlkes-Mallow score, which measures similarity between clusters, was at 0.459 for k=2 but 0.385 for k=3. Note that the score ranges from 0 to 1, with 1 indicating perfect clustering (high similarity within clusters and low similarity between clusters) and 0 indicating poor clustering. Interestingly enough, 
 
 Such poor clustering could be due to too few samples, reducing the model’s ability to establish clear relationships within the data or poor feature selection, limiting the model’s ability to differentiate between groups. We further explored these potential causes by performing SMOTE and MCA on our data. With SMOTE, we found that the two-cluster model’s performance improved whereas the three-cluster-model performed worse, likely because SMOTE introduced noise to already noisy data. Two-clustering likely performed better with SMOTE because SMOTE filled in the gaps in the data. However, it is worth pointing out that with SMOTE, the Adjusted Random Index was better for k=3, suggesting that despite the clustering being better in k=2, points were incorrectly clustered. 
@@ -241,8 +242,8 @@ We also performed MCA to investigate if it was the number of features that was n
 | UMAP (95% variance)     | -0.0194          |
 
 t-SNE on MCA (75% variance)
-[INSERT IMAGE]
-[INSERT IMAGE]
+**[INSERT IMAGE]
+[INSERT IMAGE]**
 
 Figures above show the corresponding scatter plots; colours denote “Not Worried”, “Somewhat Worried”, and “Very Worried” respondents.
 
@@ -261,7 +262,7 @@ Overall we found that a combination of SMOTE and MCA performed the best because 
 
 As a baseline supervised model, we implemented logistic regression on all five versions of our dataset: the raw data, MCA-reduced raw data, SMOTE-balanced data, and two MCA-reduced SMOTE datasets (preserving 75% and 95% of the original variance, respectively). In all cases, we trained a logistic regression classifier using the SGDClassifier model from sklearn.linear_model, with a 'log_loss' setting to support multi-class classification. The dataset was split into a 60% training / 40% testing split using train_test_split from sklearn.model_selection. We used the SGDClassifier instead of traditional LogisticRegression to manually control learning dynamics and simulate a training loop. We chose a low learning rate (learning_rate = "constant" and eta0 = 0.0001), high max iterations (max_iter = 1000), and tight convergence tolerance (tol = 1e-10, max_iter = 1000) to promote gradual, stable learning and closely monitor convergence behavior over time.
 
-All models were evaluated using standard accuracy metrics and ROC-AUC curves to assess performance on the test set, the results of which are shown below.
+All models were evaluated using the standard accuracy metrics and ROC-AUC curves to assess performance on the test set, the results of which are shown below.
 
 ### Analysis of Standard Metrics on All Models ###
 
@@ -473,20 +474,18 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
 </table>
 
 
+We found that the worst performing model was SMOTE + MCA with 75 percent variance preserved possibly because MCA introduced more complexity into the data that the model was not able to comprehend. The best performing model was SMOTE with 63 percent accuracy. This model performed the best likely because SMOTE balanced the data and allowed for better generalizability in minority classes. To further prove this point, if we compare the models that ran on raw data and SMOTE data, we see that SMOTE drastically improved performance across all metrics particularly for the minority classes--not worried and very worried. 
 
-The worst performing model was SMOTE + MCA with 75 percent variance preserved possibly because MCA introduced more complexity into the data that the model was not able to comprehend. The best performing model was SMOTE with 63 percent accuracy. This model performed the best likely because SMOTE balanced the data and allowed for better generalizability in minority classes. To further prove this point, if we compare the models that ran on raw data and SMOTE data, we see that SMOTE drastically improved performance across all metrics particularly for the minority classes--not worried and very worried. 
+Examining the AUC-ROC curves of the worst and best models (below), we see that in comparison to the SMOTE + 75% MCA models, the curves in the SMOTE model notably shift outward, meaning that SMOTE logistic regression is better at distinguishing false positives from true positives across all categories. However for both the best and worst performing models, the AUC-ROC curves are far from ideal, suggesting that logistic regression may not be the most optimal classifier for our data. 
 
-### Analysis: Worst and Best Models  
-
-We expand on our analysis on the best and worst models. 
-
-Examining the AUC-ROC curves, we see that in comparison to the SMOTE + 75% MCA models, the curves in the SMOTE model notably shift outward, meaning that SMOTE logistic regression is better at distinguishing false positives from true positives across all categories. However for both the best and worst performing models, the AUC-ROC curves are far from ideal, suggesting that logistic regression may not be the most optimal classifier for our data. 
-
-[AUC CURVES]
+![worst_roc_curve_logistic_final](assets\worst_roc_curve_logistic_final.png)
+![best_roc_curve_logistic_final](assets\best_roc_curve_logistic_final.png)
 
 This is further supported by the fact that the loss curves (shown below) plateaued early on in training despite training the models on 1000 epochs. The models are unable to fully learn from the data indicating that the data has a nonlinear and nonseparable nature.
 
-[LOSS CURVES]
+![loss_curve_worst_final](assets\loss_curve_worst_final.png)
+![loss_curve_best_final](assets\loss_curve_best_final.png)
+
 
 ### Conclusion 
 
