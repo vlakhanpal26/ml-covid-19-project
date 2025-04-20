@@ -121,15 +121,12 @@ To explore potential groupings within the data, we applied hierarchical clusteri
 Based on the dendrograms, we observed that the strongest natural groupings seem to fall into either two or three clusters. 
 
 
-### Clustering Metrics for k = 2 and k = 3
-
-
-<table border="1" cellspacing="0" cellpadding="6">
+<table cellspacing="0" cellpadding="6">
   <thead>
     <tr>
       <th rowspan="2">Metric</th>
       <th colspan="5">k = 2</th>
-      <th colspan="5">k = 3</th>
+      <th colspan="5" style="border-left: 3px solid black;">k = 3</th>
     </tr>
     <tr>
       <th>Raw</th>
@@ -199,6 +196,7 @@ Based on the dendrograms, we observed that the strongest natural groupings seem 
     </tr>
   </tbody>
 </table>
+
 
 
 Our silhouette score for two clusters and three clusters was 0.0837 and 0.0728, respectively. Such low silhouette scores indicate extremely weak clustering although k=2 was marginally better, suggesting that the data may more naturally divide into two groups rather than three. For k=2, the Davies-Bouldin score was 3.096, indicating decent compactness. When k=3, there was marginally better cluster separation at 3.597. The Fowlkes-Mallow score, which measures similarity between clusters, was at 0.459 for k=2 but 0.385 for k=3. Note that the score ranges from 0 to 1, with 1 indicating perfect clustering (high similarity within clusters and low similarity between clusters) and 0 indicating poor clustering. Interestingly enough, 
