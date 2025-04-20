@@ -492,89 +492,57 @@ This is further supported by the fact that the loss curves (shown below) plateau
 As a result, while logistic regression served as a baseline model, it highlighted the need for more robust classifiers like SVM or Random Forest which are better suited for data with complex relationships. It also highlighted that although COVID greatly impacted individuals’ personal finances, there is a complex relationship between insurance and personal finance circumstances and attitude towards the coronavirus pandemic.
 ____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
 ## Support Vector Machine (SVM)
-To classify respondents’ perception of COVID-19, we implemented SVM classifiers on two versions of the data – one being the raw data, and the other being the MCA-transformed data.  
 
-### SVM Performance on Raw Data
+As our second supervised model to classify respondents’ perception of COVID-19, we implemented SVM classifiers (from the sklearn.svm library, using the SVC model) on five versions of our dataset: the full raw data, MCA-reduced raw data, SMOTE-balanced data, and two MCA-reduced SMOTE datasets (preserving 75% and 95% of the original variance, respectively). For each dataset, we split the data into 80% training and 20% testing sets using train_test_split from sklearn.model_selection. For hyperparameter optimization, we used GridSearchCV, which exhaustively searches all combinations of hyperparameter values and selects the best one based on accuracy. This was done using 5-fold cross-validation, where the model is trained on 4 subsets and tested on the remaining 1, ensuring generalization and reducing overfitting. We optimized the C parameter, which controls model complexity, and gamma, which defines the influence of training points, both of which were tuned for the Radial Basis Function (RBF) kernel, chosen for its effectiveness in handling non-linear data.
 
-The SVM classifier (from the sklearn.svm library, using the SVC model) was trained using the complete raw dataset (after basic preprocessing and one-hot encoding, of course), meaning all 84 features contributed to the model. The data was split into 80% training and 20% testing sets using the train_test_split function from sklearn.model_selection.
+All models were evaluated using standard accuracy metrics and ROC-AUC curves to assess performance on the test set, the results of which are shown below.
 
-For hyperparameter optimization, we used GridSearchCV, which exhaustively searches all combinations of hyperparameter values and selects the best one based on accuracy. This was done using 5-fold cross-validation, where the model is trained on 4 subsets and tested on the remaining 1, ensuring generalization and reducing overfitting. We optimized the C parameter, which controls model complexity, and gamma, which defines the influence of training points, both of which were tuned for the Radial Basis Function (RBF) kernel, chosen for its effectiveness in handling non-linear data.
-
-The final SVM model was evaluated using standard accuracy metrics and ROC-AUC curves to assess its performance on the test set. Key quantitative metrics from our evaluation include a test accuracy of 56.0%, a Macro F1 Score of 0.41, and a Macro ROC AUC of 0.67. The complete breakdown of our metrics is included in the tables and ROC-AUC plot below:
 
 #### Legend
-_Class 0: Coronavirus is a serious illness and we should continue social distancing measures until we can safely relax them, but try to re-open as much as possible as soon as it is reasonably safe._
+_Very Worried: Coronavirus is a serious illness and we should continue social distancing measures until we can safely relax them, but try to re-open as much as possible as soon as it is reasonably safe._
 
-_Class 1: The disease is a large threat to the health of the nation that will force unconscionable choices if we do not all act together to socially distance for as long as needed even if that means great personal sacrifice._
+_Somewhat Worried: The disease is a large threat to the health of the nation that will force unconscionable choices if we do not all act together to socially distance for as long as needed even if that means great personal sacrifice._
 
-_Class 2: This is all an overreaction. The disease is not that serious.  We should relax social distancing measure right away._
+_Not Worried: This is all an overreaction. The disease is not that serious.  We should relax social distancing measure right away._
 
-#### Classification Report
+#### All standard metrics
 
-| Class    | Precision | Recall | F1 Score | Support |
-|----------|-----------|--------|----------|---------|
-| Class 0  | 0.57      | 0.90   | 0.70     | 132     |
-| Class 1  | 0.39      | 0.12   | 0.18     | 60      |
-| Class 2  | 0.71      | 0.24   | 0.35     | 51      |
-| **Macro Avg**  | 0.56      | 0.42   | 0.41     | 243     |
-| **Weighted Avg**| 0.55      | 0.57   | 0.50     | 243     |
-
-#### AUC Metrics
-
-| Metric               | Value  |
-|----------------------|--------|
-| Class 0 AUC          | 0.61   |
-| Class 1 AUC          | 0.69   |
-| Class 2 AUC          | 0.74   |
-| **Macro-average AUC**   | 0.67   |
-| **Micro-average AUC**    | 0.76   |
+| Metric                          | Raw | Raw MCA | SMOTE | SMOTE MCA 0.75 | SMOTE MCA 0.95 |
+|----------------------------------|-----|---------|--------|------------------|------------------|
+| **Accuracy**                     | 0.56 | 0.58    | 0.68   | 0.59             | 0.66             |
+| **Predictions >50% confidence** |     |         |        |                  |                  |
+| Not Worried ROC-AUC             | 0.74 | 0.76    | 0.90   | 0.79             | 0.88             |
+| Somewhat Worried ROC-AUC        | 0.69 | 0.68    | 0.85   | 0.77             | 0.84             |
+| Very Worried ROC-AUC            | 0.61 | 0.65    | 0.82   | 0.76             | 0.76             |
+| **Macro ROC-AUC**               | 0.67 | 0.69    | 0.86   | 0.77             | 0.82             |
+| **Micro ROC-AUC**               | 0.76 | 0.77    | 0.87   | 0.78             | 0.83             |
 
 
-![multi_class_roc_curve](assets/image_1.png)
+| Class              | Precision Raw | Precision Raw MCA | Recall Raw | Recall Raw MCA | F1 Raw | F1 Raw MCA |
+|--------------------|---------------|--------------------|------------|----------------|--------|------------|
+| Not Worried        | 0.71          | 0.65               | 0.24       | 0.22           | 0.35   | 0.33       |
+| Somewhat Worried   | 0.39          | 0.61               | 0.12       | 0.17           | 0.18   | 0.27       |
+| Very Worried       | 0.57          | 0.58               | 0.90       | 0.92           | 0.70   | 0.71       |
+| **Macro Avg.**     | **0.56**      | **0.61**           | **0.42**   | **0.44**       | **0.41** | **0.44**   |
+| **Weighted Avg.**  | **0.55**      | **0.60**           | **0.57**   | **0.58**       | **0.50** | **0.52**   |
 
-Accuracy reflects the overall percentage of correct predictions, with 56.0% indicating moderate model performance.
+| Class             | Precision SMOTE | Precision SMOTE MCA 0.75 | Precision SMOTE MCA 0.95 | Recall SMOTE | Recall SMOTE MCA 0.75 | Recall SMOTE MCA 0.95 | F1 SMOTE | F1 SMOTE MCA 0.75 | F1 SMOTE MCA 0.95 |
+|-------------------|------------------|----------------------------|----------------------------|--------------|------------------------|------------------------|----------|---------------------|---------------------|
+| Not Worried       | 0.80             | 0.74                       | 0.74                       | 0.71         | 0.55                   | 0.70                   | 0.75     | 0.63                | 0.72                |
+| Somewhat Worried  | 0.75             | 0.58                       | 0.70                       | 0.59         | 0.64                   | 0.69                   | 0.66     | 0.61                | 0.70                |
+| Very Worried      | 0.57             | 0.52                       | 0.58                       | 0.75         | 0.60                   | 0.62                   | 0.65     | 0.56                | 0.59                |
+| **Macro Avg.**    | **0.71**         | **0.61**                   | **0.67**                   | **0.68**     | **0.59**               | **0.67**               | **0.69** | **0.60**            | **0.67**            |
+| **Weighted Avg.** | **0.71**         | **0.61**                   | **0.67**                   | **0.68**     | **0.59**               | **0.67**               | **0.69** | **0.60**            | **0.67**            |
 
-The F1 score – capturing both the model’s ability to predict classes correctly and avoid missing instances that should have been classified – ranges from 0 to 1, with 1 being perfect and 0 indicating no correct classifications. The Macro F1 Score of 0.41 suggests that the model’s ability to balance precision and recall across all classes is limited, particularly for underrepresented classes. To account for class imbalances, the weighted average F1 score of 0.50 offers a more balanced view of the model’s performance, suggesting an improvement over the macro average, though there is still significant room for refinement. Looking at the individual classes, the precision, recall, and F1 scores reveal mixed performance: Class 0 performed the best with a precision of 0.57, recall of 0.90, and F1 score of 0.70. Class 1 exhibited significant challenges (precision: 0.39, recall: 0.12, F1 score: 0.18), indicating that the model struggled to correctly identify this class. Class 2 had higher precision (0.71) but a much lower recall (0.24), suggesting that the model does well in predicting Class 2 when it makes predictions (i.e., good true positive rate), but misses many instances of Class 2 (i.e., a high false negative rate).
+The worst performing SVM was the one trained on raw data, likely due to poor class balance leading the model to favor the majority class and produce very low recall and F1 scores for two of the classes. The best performing SVM was the one trained on SMOTE‑resampled data, likely because oversampling the minority classes balanced the training set, allowing the SVM to learn more representative decision boundaries and so achieving the highest macro AUC. We did not pursue the Raw MCA or SMOTE+MCA variants further, as MCA dimensionality reduction proved ineffective on our complex dataset, thus collapsing features removed variance necessary to separate overlapping classes.
 
-Moving to ROC-AUC, the Macro ROC AUC value of 0.67 reflects the model’s ability to distinguish between classes. Since the micro-average AUC of 0.76 aggregates the contributions of all classes and treats each instance equally, it provides a clearer picture of overall performance, especially in the presence of class imbalances. This higher score indicates that the model performs better when the distribution of the entire dataset is considered, though there is still room for improvement.
+In the evaluation, the SVM model trained on the raw dataset was the least effective. It achieved an accuracy of 56 %, a macro‑averaged precision of 56 %, a macro‑averaged recall of 42 %, and a macro‑averaged F1‑score of 41 %. By contrast, the SVM trained on SMOTE data was the top performer, reaching 68 % accuracy, 71 % macro‑precision, 68 % macro‑recall, and 69 % macro‑F1. These changes correspond to absolute gains of 12 percentage points in accuracy, 15 in precision, 26 in recall, and 28 in F1‑score.
+Improvements like these highlight the importance of addressing class imbalance. Oversampling the minority classes with SMOTE helped the SVM learn more balanced decision boundaries, which in turn boosted its ability to detect under‑represented categories. For these reasons, we will concentrate our further analysis on the raw and SMOTE SVM models to explore the trade offs between simplicity and balanced classification.
 
-The ROC curve visualizes these results by showing the trade-offs between the True Positive Rate (TPR) and False Positive Rate (FPR) for each class. Curves further from the diagonal (representing random guessing) indicate better performance. Class 2 (green) has the highest AUC (0.74) and is furthest from the diagonal, suggesting it is the easiest class for the model to separate. Class 1 (red) follows, with an AUC of 0.69 and positioned between Class 0 (blue), which has the lowest AUC (0.61) and is the least distinguishable. This pattern aligns with the precision and recall results, where Class 2 shows better precision but lower recall, and Class 0 shows good recall but lower precision.
+![multi_class_roc_curve (raw data)](assets/SVM_Raw_rocauc_final.png)
+![multi_class_roc_curve (SMOTE data)](assets/SVM_SMOTE_rocauc_final.png)
 
-### SVM Performance on MCA-Transformed Data
-
-To explore potential improvements in the SVM model through feature reduction, we trained another SVM classifier using the MCA components, which reduced the feature space from 84 to 11. We calculated the same metrics in this analysis, and key quantitative results include a test accuracy of 58.0%, a Macro F1 Score of 0.44, and a Macro ROC AUC of 0.70. The complete breakdown of our metrics is included in the tables and ROC-AUC plot below:
-
-#### Classification Report
-
-| Class        | Precision | Recall | F1 Score | Support |
-|--------------|-----------|--------|----------|---------|
-| Class 0      | 0.58      | 0.92   | 0.71     | 130     |
-| Class 1      | 0.61      | 0.17   | 0.27     | 63      |
-| Class 2      | 0.65      | 0.22   | 0.33     | 50      |
-| **Macro Avg**| 0.61      | 0.44   | 0.44     | 243     |
-| **Weighted Avg** | 0.60  | 0.58   | 0.52     | 243     |
-
-#### AUC Metrics
-
-| Metric               | Value  |
-|----------------------|--------|
-| Class 0 AUC          | 0.65   |
-| Class 1 AUC          | 0.68   |
-| Class 2 AUC          | 0.76   |
-| **Macro-average AUC**    | 0.70   |
-| **Micro-average AUC**    | 0.77   |
-
-![multi_class_roc_curve](assets/image_2.png)
-
-The analysis reveals that the SVM model trained on the MCA-transformed data shows moderate improvement over the non-MCA model. The accuracy increased by 2%, from 56.0% to 58.0%, indicating a slight overall improvement in performance.
-
-The Macro F1 Score increased from 0.41 to 0.44, suggesting a modest improvement in balancing precision and recall across all classes, though it still indicates challenges with class imbalance. To account for the potentially uneven distribution of classes, the weighted average F1 score also increased slightly, from 0.50 to 0.52, reflecting a more balanced performance across the classes.
-
-In terms of ROC-AUC, the Macro AUC improved from 0.67 to 0.70, indicating a slight enhancement in the model’s ability to distinguish between classes. The Micro AUC, which is potentially less sensitive to class imbalances, rose from 0.76 to 0.77, suggesting a marginal improvement in overall classification accuracy.
-
-Looking at the individual classes, Class 2 (green) continues to perform the best in terms of AUC (0.76), followed by Class 1 (red, AUC 0.68), and Class 0 (blue, AUC 0.65), maintaining the same order as observed in the non-MCA model. Notably, the curves for each class in the ROC plot appear closer together compared to the non-MCA model. While the general shift of the curves slightly further from the diagonal suggests a slight improvement in the model’s ability to separate the classes, the overlap—especially between Class 1 and Class 0—indicates that the model still struggles to distinguish between these two classes in certain areas of the FPR/TPR space. This could be due to the reduction in preserved variance from the MCA transformation.
-
-Overall, feature reduction through MCA shows some improvement in results. While the raw data model benefits from a larger set of features, the MCA model provides a more compact and potentially more generalizable feature set. The slight increases in accuracy, Macro F1, and Macro ROC AUC suggest that dimensionality reduction helps reduce overfitting and enhances model interpretability, though there is still substantial room for improvement. In future work, we will focus on further tuning the number of MCA components to determine if adding more components provides additional variance to better inform the model, or if reducing them further helps simplify the model. Given the potentially uneven distribution of the data and the better performance of metrics like weighted F1 and micro-ROC AUC, exploring rebalancing techniques such as SMOTE may be valuable. Additionally, we plan to evaluate alternative models (e.g., Logistic Regression) to enhance overall performance and robustness.
+Comparing the two plots, using the raw data, each curve stays close to the diagonal and rises only slowly; for the “Very Worried” class which has an AUC of about 0.61, barely above random. In the SMOTE‑resampled chart, however, all three curves sweep decisively toward the top left corner: “Very Worried” reaches an AUC of approximately 0.82, “Somewhat Worried” about 0.85, and “Not Worried” nearly 0.90. The shift shows that oversampling the minority classes helped the SVM learn much sharper decision boundaries, producing higher true‑positive rates at every false positive level.We also compared the overall multi‑class ROC performance, the macro AUC rose from 0.68 on the raw data to 0.86 with SMOTE, and every class curve shifts notably toward that top left region. This confirms that balancing the minority classes dramatically improved the SVM’s ability to distinguish between all three worry levels.
 
 ### Permutation Importance of MCA Components
 To better interpret the importance of individual features in the SVM model, we performed a permutation importance analysis on the MCA components. This method involved shuffling each MCA component one at a time and assessing the impact on model accuracy. The components that, when shuffled, caused a significant drop in accuracy are considered highly influential to the SVM’s decision-making process. For example, X1 showed the largest drop in accuracy (over 0.03), indicating it is the most important component for the model’s predictions. Similarly, X2 also caused a noticeable drop, suggesting it is another crucial component. On the other hand, X7, X3, and X10 exhibited smaller or even negative drops, implying that they may have a minimal impact on the model or might even hinder performance slightly, potentially indicating less relevance or redundancy.
