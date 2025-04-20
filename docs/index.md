@@ -247,7 +247,7 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <th>Metric</th>
       <th>Raw</th>
       <th>Raw MCA (75%)</th>
-      <th>SMOTE</th>
+      <th style="border-: 6px solid black;">SMOTE</th>
       <th>SMOTE MCA (95%)</th>
     </tr>
   </thead>
@@ -256,42 +256,42 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <td>Accuracy</td>
       <td>0.60</td>
       <td>0.56</td>
-      <td>0.63</td>
+      <td style="border-: 6px solid black;">0.63</td>
       <td>0.55</td>
     </tr>
-    <tr style="border-top: 8px solid black;">
+    <tr>
       <td>Predictions &gt; 50% Confidence</td>
       <td>0.77</td>
       <td>0.66</td>
-      <td>0.71</td>
+      <td style="border-: 6px solid black;">0.71</td>
       <td>0.31</td>
     </tr>
-    <tr style="border-top: 16px solid black;">
-      <td>Not Worried ROC-AUC</td>
-      <td>0.63</td>
-      <td>0.64</td>
-      <td>0.82</td>
-      <td>0.71</td>
+    <tr>
+      <td style="border-top: 6px solid black;">Not Worried ROC-AUC</td>
+      <td style="border-top: 6px solid black;">0.63</td>
+      <td style="border-top: 6px solid black;">0.64</td>
+      <td style="border-top: 6px solid black; border-: 6px solid black;">0.82</td>
+      <td style="border-top: 6px solid black;">0.71</td>
     </tr>
     <tr>
       <td>Somewhat Worried ROC-AUC</td>
       <td>0.67</td>
       <td>0.66</td>
-      <td>0.79</td>
+      <td style="border-: 6px solid black;">0.79</td>
       <td>0.74</td>
     </tr>
     <tr>
       <td>Very Worried ROC-AUC</td>
       <td>0.71</td>
       <td>0.66</td>
-      <td>0.82</td>
+      <td style="border-: 6px solid black;">0.82</td>
       <td>0.71</td>
     </tr>
     <tr>
       <td>Micro-avg AUC</td>
       <td>0.76</td>
       <td>0.74</td>
-      <td>0.81</td>
+      <td style="border-: 6px solid black;">0.81</td>
       <td>0.72</td>
     </tr>
   </tbody>
