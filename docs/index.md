@@ -4,6 +4,14 @@ title: "Prediction of COVID-19 Perception Using Personal Financial Circumstances
 description: "CS 7641 Group 16"
 ---
 
+## Table of Contents
+- [Introduction and Background](#introduction-and-background)
+  - [Literature Review](#literature-review)
+  - [Dataset Description and Link](#dataset-description-and-link)
+- [Problem Definition](#problem-definition)
+  - [Problem](#problem)
+  - [Motivations](#motivations)
+
 # Introduction and Background
 
 ## Literature Review
@@ -54,7 +62,7 @@ Understanding this relationship is crucial for refining public health messaging,
 - What & Why: Random Forest is a supervised ensemble learning method that aggregates predictions from multiple decision trees to improve accuracy and reduce overfitting. It excels at capturing nonlinear relationships and interactions in high-dimensional data, which is valuable for modeling complex datasets like ours, where COVID-19 perceptions may be shaped by many interacting factors. Additionally, Random Forest models can provide estimates of feature importance, offering interpretability by highlighting which variables most influence predictions.
 - How: We implemented Random Forest using sklearn.ensemble.RandomForestClassifier and trained it on all five datasets: the raw data, MCA-reduced raw data, SMOTE-balanced data, and two MCA-reduced SMOTE datasets (preserving 75% and 95% variance, respectively). For each input, the model generated class probabilities by averaging predictions across the ensemble of decision trees. We also extracted three example cases to build a visualization tool that displays prediction probabilities alongside each person’s profile, helping us interpret how different features may drive the model’s decisions. This approach allowed us to evaluate performance across different data structures and gain additional insight through the model’s internal feature importance metrics.
 
-# Quantitative Metrics #
+# Quantitative Metrics 
 **Hierarchical Clustering**
 - Silhouette Score: Measures how well each data point fits within its cluster (cohesion) and how distinct the clusters are from each other (separation). Ranges from [-1, 1], where a score of 1 indicates well-separated clusters with strong cohesion, and a score closer to -1 suggests poor clustering. 
 - Davies-Bouldin Score: Evaluates the average similarity between clusters by assessing intra-cluster compactness and inter-cluster separation. A score of 0 means perfect separation, and <1 is ideal.
@@ -73,9 +81,9 @@ Understanding this relationship is crucial for refining public health messaging,
 - Accuracy: Reflects the overall percentage of correct predictions. (TP + TN) / (TP + FP + TN + FN)
 
 
-# Data Pre-processing # 
+# Data Pre-Processing 
 
-## Synthetic Minority Oversampling Technique (SMOTE) ##
+## Synthetic Minority Oversampling Technique (SMOTE) 
 
 We used the imblearn.over_sampling.SMOTE method to balance the dataset by generating synthetic samples for underrepresented classes. This was necessary because exploration of our data and initial results revealed our target variable was heavily imbalanced, with the majority of respondents falling in the "Somewhat Worried" class Without balancing, models could become biased toward this dominant class and perform poorly on minority categories (i.e, "Not Worried" and "Very Worried"). SMOTE helped ensure that all perception categories were better represented during training, improving model fairness, generalizability, and performance.
 
@@ -108,9 +116,9 @@ Lastly, we also plotted bar charts for each MCA component, highlighting the top 
 
 On their own, these visualizations simply reveal how features group within components, which offers limited insight. However, our intention was to revisit these graphs after identifying which MCA components significantly impacted model performance. This allowed us to trace meaningful model behavior back to real-world features. For example, we expand on the interpretation of specific components in depth within our SVM analysis below.
 
-# Results and Discussion #
+# Results and Discussion
 
-## Hierarchical Clustering ##
+## Hierarchical Clustering 
 
 To explore potential groupings within the data, we applied hierarchical clustering to identify natural clusters based on respondents’ financial circumstances and their perception of COVID-19. We performed the clustering on the raw dataset (84 features), the raw MCA-reduced dataset (11 components, 75% variance) and the SMOTE-balanced MCA dataset (9 components, also preserving 75% variance) and then evaluated the results using common clustering metrics. We used the ward linkage method and investigated two-clusterings and three-clusterings. The dendrograms for raw data and SMOTE + 75% MCA are shown below.
 
@@ -205,9 +213,9 @@ Such poor clustering could be due to too few samples, reducing the model’s abi
 
 We also performed MCA to investigate if it was the number of features that was negatively impacting clustering. We found that for both k=2 and k=3, MCA substantially improved performance. This is likely due to the fact that MCA removed noise from the data, making it easier to cluster. The accuracy of the predictions, in particular, was much higher, although it is worth pointing out that compactness decreased, indicating that even though performance improved that data points do not strongly cluster together. 
 
-### Analysis: t-SNE and UMAP ###
+### Analysis: t-SNE and UMAP 
 
-Results:
+#### Results
 | Embedding Method        | Silhouette Score |
 |-------------------------|------------------|
 | t-SNE (75% variance)    | -0.0203          |
@@ -227,12 +235,12 @@ The absence of separable structure in both t‑SNE and UMAP projections suggests
 
 This finding explains the weak dendrogram partitions obtained with agglomerative clustering: the data simply lack geometric cohesion along the worry dimension. Consequently, subsequent analyses focus on supervised techniques that can exploit subtle, high‑dimensional boundaries rather than expecting unsupervised algorithms to recover distinct groups.
 
-### Conclusion ###
+### Conclusion 
 
 Overall we found that a combination of SMOTE and MCA performed the best because SMOTE filled gaps in the data, improving the clustering of minority classes while MCA removed noise from the data making the points easier to cluster. However, across all models, the clustering was not very strong possibly because there is nonlinearity in the data. To further explore this, we ran the data on models that are suitable for non-linear data and in fact found that those models performed better. 
 
 
-## Logistic Regression ##
+## Logistic Regression 
 
 As a baseline supervised model, we implemented logistic regression on all five versions of our dataset: the raw data, MCA-reduced raw data, SMOTE-balanced data, and two MCA-reduced SMOTE datasets (preserving 75% and 95% of the original variance, respectively). In all cases, we trained a logistic regression classifier using the SGDClassifier model from sklearn.linear_model, with a 'log_loss' setting to support multi-class classification. The dataset was split into a 60% training / 40% testing split using train_test_split from sklearn.model_selection. We used the SGDClassifier instead of traditional LogisticRegression to manually control learning dynamics and simulate a training loop. We chose a low learning rate (learning_rate = "constant" and eta0 = 0.0001), high max iterations (max_iter = 1000), and tight convergence tolerance (tol = 1e-10, max_iter = 1000) to promote gradual, stable learning and closely monitor convergence behavior over time.
 
@@ -240,8 +248,8 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
 
 ### Analysis of Standard Metrics on All Models ###
 
-
-<table cellspacing="0" cellpadding="6" border="1">
+#### Metrics
+<table cellspacing="0" cellpadding="6" border="1" style="border-collapse: collapse;">
   <thead>
     <tr>
       <th>Metric</th>
@@ -266,12 +274,12 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <td style="border-: 6px solid black;">0.71</td>
       <td>0.31</td>
     </tr>
-    <tr>
-      <td style="border-top: 6px solid black;">Not Worried ROC-AUC</td>
-      <td style="border-top: 6px solid black;">0.63</td>
-      <td style="border-top: 6px solid black;">0.64</td>
-      <td style="border-top: 6px solid black; border-: 6px solid black;">0.82</td>
-      <td style="border-top: 6px solid black;">0.71</td>
+    <tr style="border-top: 2px solid black;">
+      <td style="border-: 6px solid black;">Not Worried ROC-AUC</td>
+      <td style="border-: 6px solid black;">0.63</td>
+      <td style="border-: 6px solid black;">0.64</td>
+      <td style="border-: 6px solid black; border-: 6px solid black;">0.82</td>
+      <td style="border-: 6px solid black;">0.71</td>
     </tr>
     <tr>
       <td>Somewhat Worried ROC-AUC</td>
@@ -301,7 +309,7 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
 
 ### Class-wise Precision, Recall, and F1 Scores
 
-<table cellspacing="0" cellpadding="6" border="1">
+<table cellspacing="0" cellpadding="6" border="1" style="border-collapse: collapse;">
   <thead>
     <tr>
       <th>Class</th>
@@ -314,7 +322,7 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
     </tr>
   </thead>
   <tbody>
-    <tr>
+    <tr style="border-top: 2px solid black;">
       <td rowspan="3">Not Worried</td>
       <td>Precision</td>
       <td>0.49</td>
@@ -340,7 +348,7 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <td>0.58</td>
     </tr>
 
-    <tr>
+    <tr style="border-top: 2px solid black;">
       <td rowspan="3">Somewhat Worried</td>
       <td>Precision</td>
       <td>0.64</td>
@@ -366,7 +374,7 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <td>0.44</td>
     </tr>
 
-    <tr>
+    <tr style="border-top: 2px solid black;">
       <td rowspan="3">Very Worried</td>
       <td>Precision</td>
       <td>0.51</td>
@@ -392,11 +400,9 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <td>0.59</td>
     </tr>
 
-    <tr>
-      <td colspan="7" style="border-top: 6px solid black;"></td>
-    </tr>
 
-    <tr>
+
+    <tr style="border-top: 4px solid black;">
       <td rowspan="3">Macro Avg.</td>
       <td>Precision</td>
       <td>0.55</td>
@@ -421,7 +427,7 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <td>0.50</td>
       <td>0.54</td>
     </tr>
-    <tr>
+    <tr style="border-top: 2px solid black;">
       <td rowspan="3">Weighted Avg.</td>
       <td>Precision</td>
       <td>0.58</td>
@@ -450,9 +456,10 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
 </table>
 
 
+
 The worst performing model was SMOTE + MCA with 75 percent variance preserved possibly because MCA introduced more complexity into the data that the model was not able to comprehend. The best performing model was SMOTE with 63 percent accuracy. This model performed the best likely because SMOTE balanced the data and allowed for better generalizability in minority classes. To further prove this point, if we compare the models that ran on raw data and SMOTE data, we see that SMOTE drastically improved performance across all metrics particularly for the minority classes--not worried and very worried. 
 
-### Analysis: Worst and Best Models  ###
+### Analysis: Worst and Best Models  
 
 We expand on our analysis on the best and worst models. 
 
@@ -464,7 +471,7 @@ This is further supported by the fact that the loss curves (shown below) plateau
 
 [LOSS CURVES]
 
-### Conclusion ###
+### Conclusion 
 
 As a result, while logistic regression served as a baseline model, it highlighted the need for more robust classifiers like SVM or Random Forest which are better suited for data with complex relationships. It also highlighted that although COVID greatly impacted individuals’ personal finances, there is a complex relationship between insurance and personal finance circumstances and attitude towards the coronavirus pandemic.
 ____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
