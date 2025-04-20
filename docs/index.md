@@ -136,6 +136,8 @@ To explore potential groupings within the data, we applied hierarchical clusteri
 
 ### Analysis: Clustering and Separability Metrics ###
 
+Here at the dengrograms for the 
+
 [INSERT THREE DENDROGRAMS]
 
 Based on the dendrograms, we observed that the strongest natural groupings seem to fall into either two or three clusters. 
