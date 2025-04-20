@@ -478,8 +478,8 @@ We found that the worst performing model was SMOTE + MCA with 75 percent varianc
 
 Examining the AUC-ROC curves of the worst and best models (below), we see that in comparison to the SMOTE + 75% MCA models, the curves in the SMOTE model notably shift outward, meaning that SMOTE logistic regression is better at distinguishing false positives from true positives across all categories. However for both the best and worst performing models, the AUC-ROC curves are far from ideal, suggesting that logistic regression may not be the most optimal classifier for our data. 
 
-![worst_roc_curve_logistic_final](assets\worst_roc_curve_logistic_final.png)
-![best_roc_curve_logistic_final](assets\best_roc_curve_logistic_final.png)
+![worst_roc_curve_logistic_final](assets/worst_roc_curve_logistic_final.png)
+![best_roc_curve_logistic_final](assets/best_roc_curve_logistic_final.png)
 
 This is further supported by the fact that the loss curves (shown below) plateaued early on in training despite training the models on 1000 epochs. The models are unable to fully learn from the data indicating that the data has a nonlinear and nonseparable nature.
 
