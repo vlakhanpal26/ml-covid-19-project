@@ -11,7 +11,7 @@ description: "CS 7641 Group 16"
   - [Data Preprocessing](#data-preprocessing)
   - [ML Algorithms and Models](#ml-algorithms-and-models)
 - [Quantitative Metrics](#quantitative-metrics)
-- [Data Pre-processing](#data-pre-processing)
+- [Data Preprocessing](#data-preprocessing)
   - [Synthetic Minority Oversampling Technique (SMOTE)](#synthetic-minority-oversampling-technique-smote)
   - [Multiple Correspondence Analysis (MCA)](#multiple-correspondence-analysis-mca)
 - [Results and Discussion](#results-and-discussion)
@@ -57,20 +57,20 @@ Understanding this relationship is crucial for refining public health messaging,
 
 
 ## ML Algorithms and Models
-1. **Hierarchical Clustering**
+**Hierarchical Clustering**
 - What & Why: Hierarchical clustering is an unsupervised learning technique that groups data points based on similarity, producing a tree-like structure called a dendrogram. Although our target variable has three predefined labels, this method helps us explore whether the data naturally clusters into three distinct groups, as expected, or whether there are more or fewer groupings. By identifying the potential number of natural clusters that emerge, we can gain insights into how individuals’ financial circumstances correlate with their perception of COVID-19 and better understand the separability or overlap between the groups. This can help inform future decisions for data preprocessing, feature engineering, or model selection/design.
 - How: We used the scipy.cluster.hierarchy package to apply hierarchical clustering and visualize the results with a dendrogram. This was done on the raw dataset (84 features), the raw MCA-reduced dataset (11 components, 75% variance) and the SMOTE-balanced MCA dataset (9 components, also preserving 75% variance). In all cases, we “cut” the resulting dendrogram into three clusters, given we have three expected perception classes (not worried, somewhat worried, or very worried about COVID-19). Comparing cluster structure across the datasets helped us assess the extent of class separability present in the natural data and how both feature reduction and synthetic balancing may have influenced underlying data patterns.
 
-2. **Logistic Regression**
+**Logistic Regression**
 - What & Why: Logistic regression is a simple and effective classification algorithm that models the probability of an event occurring using the sigmoid function. We chose logistic regression as a starting point due to its simplicity and training speed, making it a good baseline model for comparison with more complex methods. It is particularly useful for multi-class classification and also provides interpretable coefficients, helping us understand the impact of each feature on the final prediction. 
 - How: We implemented logistic regression using the SGDClassifier model from sklearn.linear_model with a 'log_loss' setting to support multi-class classification. The model was trained across all five dataset versions: the raw data, MCA-reduced raw data, SMOTE-balanced data, and two MCA-reduced SMOTE datasets (preserving 75% and 95% variance, respectively). For each input, the model generated class probabilities, with the final prediction corresponding to the category with the highest probability. This setup allowed us to evaluate logistic regression’s performance as a simple baseline across varying data structures.
 
 
-3. **Support Vector Machine (SVM)**
+**Support Vector Machine (SVM)**
 - What & Why: SVM is a powerful classifier that finds the hyperplane that best separates the classes in high-dimensional spaces. We chose SVM because it performs well with high-dimensional data and complex feature spaces. SVM maximizes the margin between classes, which helps with generalization, especially in cases like ours where there might be complex decision boundaries due to diverse perceptions of COVID-19. Additionally, SVM is robust to overfitting, which is important given our limited sample size, and it can be regularized if necessary to improve performance.
 - How: We implemented SVM using the sklearn.svm.SVC function and trained it across five different versions of the dataset: the raw data, MCA-reduced raw data, SMOTE-balanced data, and two MCA-reduced SMOTE datasets (preserving 75% and 95% variance, respectively). In addition to classification, we used SVM in conjunction with permutation importance on the MCA-reduced raw dataset to identify which components most influenced predictive accuracy. This analysis helped us trace back key components to original survey features and better understand which financial and healthcare factors most impacted COVID-19 perception.
   
-4. **Random Forest**
+**Random Forest**
 - What & Why: Random Forest is a supervised ensemble learning method that aggregates predictions from multiple decision trees to improve accuracy and reduce overfitting. It excels at capturing nonlinear relationships and interactions in high-dimensional data, which is valuable for modeling complex datasets like ours, where COVID-19 perceptions may be shaped by many interacting factors. Additionally, Random Forest models can provide estimates of feature importance, offering interpretability by highlighting which variables most influence predictions.
 - How: We implemented Random Forest using sklearn.ensemble.RandomForestClassifier and trained it on all five datasets: the raw data, MCA-reduced raw data, SMOTE-balanced data, and two MCA-reduced SMOTE datasets (preserving 75% and 95% variance, respectively). For each input, the model generated class probabilities by averaging predictions across the ensemble of decision trees. We also extracted three example cases to build a visualization tool that displays prediction probabilities alongside each person’s profile, helping us interpret how different features may drive the model’s decisions. This approach allowed us to evaluate performance across different data structures and gain additional insight through the model’s internal feature importance metrics.
 
@@ -93,7 +93,7 @@ Understanding this relationship is crucial for refining public health messaging,
 - Accuracy: Reflects the overall percentage of correct predictions. (TP + TN) / (TP + FP + TN + FN)
 
 
-# Data Pre-Processing 
+# Data Preprocessing 
 
 ## Synthetic Minority Oversampling Technique (SMOTE) 
 
@@ -633,14 +633,21 @@ To understand what these MCA components represent in terms of the original featu
     document.getElementById("profileText").textContent = profiles[val].text;
   }
 </script>
+____________________________________________________________________________________________________________________________________________________________________________________
 
-## Project Goals
-If the model performs well, it will confirm that financial status is a robust indicator of COVID-19 attitudes and could catalyze transformative data-driven public health interventions that are scalable and can pave the way for policy shifts.
+# Conclusion and Future Steps
 
-If the model performs poorly, we would pivot to methods like GMM, Random Forest, and XGBoost to see complex interactions between financial factors and COVID-19 perceptions that might have been missed. UMAP alongside PCA could be explored to capture complex interactions between the factors and perceptions.
+## Final Conclusions
+Initially, we expected that individuals who are more financially stable would be less likely to worry about the virus, and that those with insurance would be less likely to adhere to safety guidelines; however, our conclusions suggest that the relationship between financial circumstances and attitudes toward COVID-19 may be more complex. While personal financial situations do play a role, attitudes are shaped by a variety of intersecting factors, highlighting the need for a more nuanced understanding of public health behavior.
 
-## Expected Results
-According to the current literature, we expect those who are more financially stable to be less worried about the virus and less likely to adhere to safety guidelines. We also expect our results to show that people working in industries hit the hardest to be more concerned about the pandemic regardless of income or insurance.
+## Future Steps
+
+Several extensions of this project could take place to enhance both model performance and interpretability:
+- Logistic Regression Tuning: We could conduct cross‑validation over a grid of learning rates and epoch counts to optimize training dynamics. Additionally, we could test multiple penalty terms (e.g., L1, L2, ElasticNet) to attempt to regularize the model appropriately for this high-dimensional, categorical setting.
+- Random Forest Variants: We could explore more randomized ensemble approaches such as ExtraTreesClassifier to reduce overfitting and improve generalization, particularly when handling noisy or correlated input variables.
+- Additional Model Families: We could experiment with gradient boosting methods (e.g., XGBoost, LightGBM), neural networks (if data volume supports), and ensemble stacking to better capture nonlinear interactions that may underlie complex attitude formation.
+- Dataset Expansion: We could incorporate external data sources – such as regional, behavioral, or environmental indicators – to test whether broader contextual features improve prediction of COVID‑19 attitudes and reduce latent biases.
+
 
 # References
 
@@ -652,18 +659,18 @@ According to the current literature, we expect those who are more financially st
 
 # Additional Submission Requirements
 
-| Name        | Proposal Contributions |
-| ----------- | ----------- |
-| Riya        | Gantt Chart, Expected Results, Found Dataset, Set Up GitHub, Slides, GitHub Pages, Hierarchical Clustering, Hierarchical Clustering Visualization |
-| Vedika      | Gantt Chart, Project Goals, Dataset, Slides, Method Selection, One Hot Encoding, SVM, SVM Hyperparameter Tuning, SVM Visualization |
-| Smera       | Introduction/Background, Problem Definition, GitHub Pages, Slides, Gantt Chart, Video, MCA, MCA Visualizations And Analysis, SVM Visualizations And Analysis, Method Selection And Rationale, GitHub Repository Management |
-| Alex        | Data Pre-processing, ML Algorithms, Quantitative Metrics, Slides, Video, Data Cleaning, One Hot Encoding, GitHub Repository Management, Final Dataset Creation |
-| Neeti       | Data Pre-processing, ML Algorithms, Quantitative Metrics, Slides, Video, MCA, MCA Visualizations |
+| Name   | Contribution                                                                 |
+|--------|-----------------------------------------------------------------------------|
+| Smera  | Data Preparation (SMOTE), Logistic Regression Implementation/Visuals/Analysis, SVM Visuals/Analysis, Random Forest Visuals, Presentation and Report |
+| Riya   | Hierarchical Clustering Implementation/Visuals/Analysis, Logistic Regression Implementation/Visuals/Analysis, Presentation and Report |
+| Neeti  | Data Preparation (MCA), Random Forest Implementation/Visuals/Analysis, Presentation and Report |
+| Alex   | Data Preparation (OHE), tSNE/UMAP Implementation/Visuals/Analysis, Presentation and Report |
+| Vedika | Data Preparation (OHE), SVM Implementation/Visuals/Analysis, Presentation and Report |
+
 
 ## Gantt Chart
 
-For a closer look at our Gantt Chart, please visit our [Google Sheet](https://docs.google.com/spreadsheets/d/1E1p70RDD56d0I94hZAmpB6Yi8sk8Odf7/edit?usp=sharing&ouid=103694429117780372609&rtpof=true&sd=true).
-![Ganett Chart](assets/midterm_gc.png)
+For a closer look at our Gantt Chart, please visit our _ **UPDATE**_
 
 
 ## Video Presentation
