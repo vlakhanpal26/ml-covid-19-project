@@ -301,24 +301,154 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
 
 ### Class-wise Precision, Recall, and F1 Scores
 
-| Class             | Metric   | Raw  | Raw MCA | SMOTE | SMOTE MCA (75%) | SMOTE MCA (95%) |
-|------------------|----------|------|---------|--------|------------------|------------------|
-| Not Worried      | Precision| 0.49 | 0.00    | 0.68   | 0.55             | 0.61             |
-|                  | Recall   | 0.33 | 0.00    | 0.62   | 0.53             | 0.56             |
-|                  | F1       | 0.40 | 0.00    | 0.65   | 0.54             | 0.58             |
-| Somewhat Worried | Precision| 0.64 | 0.56    | 0.63   | 0.50             | 0.51             |
-|                  | Recall   | 0.85 | 0.99    | 0.63   | 0.34             | 0.38             |
-|                  | F1       | 0.73 | 0.72    | 0.63   | 0.41             | 0.44             |
-| Very Worried     | Precision| 0.51 | 0.40    | 0.60   | 0.50             | 0.52             |
-|                  | Recall   | 0.26 | 0.02    | 0.64   | 0.67             | 0.69             |
-|                  | F1       | 0.34 | 0.03    | 0.62   | 0.57             | 0.59             |
-|==================|==========|======|=========|========|==================|==================|
-| Macro Avg.       | Precision| 0.55 | 0.48    | 0.63   | 0.51             | 0.55             |
-|                  | Recall   | 0.48 | 0.34    | 0.63   | 0.51             | 0.54             |
-|                  | F1       | 0.49 | 0.25    | 0.63   | 0.50             | 0.54             |
-| Weighted Avg.    | Precision| 0.58 | 0.60    | 0.64   | 0.51             | 0.55             |
-|                  | Recall   | 0.60 | 0.56    | 0.63   | 0.51             | 0.55             |
-|                  | F1       | 0.57 | 0.41    | 0.63   | 0.50             | 0.54             |
+<table cellspacing="0" cellpadding="6" border="1">
+  <thead>
+    <tr>
+      <th>Class</th>
+      <th>Metric</th>
+      <th>Raw</th>
+      <th>Raw MCA</th>
+      <th>SMOTE</th>
+      <th>SMOTE MCA (75%)</th>
+      <th>SMOTE MCA (95%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="3">Not Worried</td>
+      <td>Precision</td>
+      <td>0.49</td>
+      <td>0.00</td>
+      <td>0.68</td>
+      <td>0.55</td>
+      <td>0.61</td>
+    </tr>
+    <tr>
+      <td>Recall</td>
+      <td>0.33</td>
+      <td>0.00</td>
+      <td>0.62</td>
+      <td>0.53</td>
+      <td>0.56</td>
+    </tr>
+    <tr>
+      <td>F1</td>
+      <td>0.40</td>
+      <td>0.00</td>
+      <td>0.65</td>
+      <td>0.54</td>
+      <td>0.58</td>
+    </tr>
+
+    <tr>
+      <td rowspan="3">Somewhat Worried</td>
+      <td>Precision</td>
+      <td>0.64</td>
+      <td>0.56</td>
+      <td>0.63</td>
+      <td>0.50</td>
+      <td>0.51</td>
+    </tr>
+    <tr>
+      <td>Recall</td>
+      <td>0.85</td>
+      <td>0.99</td>
+      <td>0.63</td>
+      <td>0.34</td>
+      <td>0.38</td>
+    </tr>
+    <tr>
+      <td>F1</td>
+      <td>0.73</td>
+      <td>0.72</td>
+      <td>0.63</td>
+      <td>0.41</td>
+      <td>0.44</td>
+    </tr>
+
+    <tr>
+      <td rowspan="3">Very Worried</td>
+      <td>Precision</td>
+      <td>0.51</td>
+      <td>0.40</td>
+      <td>0.60</td>
+      <td>0.50</td>
+      <td>0.52</td>
+    </tr>
+    <tr>
+      <td>Recall</td>
+      <td>0.26</td>
+      <td>0.02</td>
+      <td>0.64</td>
+      <td>0.67</td>
+      <td>0.69</td>
+    </tr>
+    <tr>
+      <td>F1</td>
+      <td>0.34</td>
+      <td>0.03</td>
+      <td>0.62</td>
+      <td>0.57</td>
+      <td>0.59</td>
+    </tr>
+
+    <tr>
+      <td colspan="7" style="border-top: 6px solid black;"></td>
+    </tr>
+
+    <tr>
+      <td rowspan="3">Macro Avg.</td>
+      <td>Precision</td>
+      <td>0.55</td>
+      <td>0.48</td>
+      <td>0.63</td>
+      <td>0.51</td>
+      <td>0.55</td>
+    </tr>
+    <tr>
+      <td>Recall</td>
+      <td>0.48</td>
+      <td>0.34</td>
+      <td>0.63</td>
+      <td>0.51</td>
+      <td>0.54</td>
+    </tr>
+    <tr>
+      <td>F1</td>
+      <td>0.49</td>
+      <td>0.25</td>
+      <td>0.63</td>
+      <td>0.50</td>
+      <td>0.54</td>
+    </tr>
+    <tr>
+      <td rowspan="3">Weighted Avg.</td>
+      <td>Precision</td>
+      <td>0.58</td>
+      <td>0.60</td>
+      <td>0.64</td>
+      <td>0.51</td>
+      <td>0.55</td>
+    </tr>
+    <tr>
+      <td>Recall</td>
+      <td>0.60</td>
+      <td>0.56</td>
+      <td>0.63</td>
+      <td>0.51</td>
+      <td>0.55</td>
+    </tr>
+    <tr>
+      <td>F1</td>
+      <td>0.57</td>
+      <td>0.41</td>
+      <td>0.63</td>
+      <td>0.50</td>
+      <td>0.54</td>
+    </tr>
+  </tbody>
+</table>
+
 
 The worst performing model was SMOTE + MCA with 75 percent variance preserved possibly because MCA introduced more complexity into the data that the model was not able to comprehend. The best performing model was SMOTE with 63 percent accuracy. This model performed the best likely because SMOTE balanced the data and allowed for better generalizability in minority classes. To further prove this point, if we compare the models that ran on raw data and SMOTE data, we see that SMOTE drastically improved performance across all metrics particularly for the minority classes--not worried and very worried. 
 
