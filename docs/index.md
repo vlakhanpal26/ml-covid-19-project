@@ -136,7 +136,10 @@ To explore potential groupings within the data, we applied hierarchical clusteri
 
 ### Analysis: Clustering and Separability Metrics ###
 
-Here at the dengrograms for the 
+Below are the dendrograms for the raw data, SMOTE data, and MCA(75) + SMOTE data, respectively . Note that the overal structure of the dendrograms did not change drastically. 
+
+![hgram_raw_final](assets/hgram_raw_final.png) ![hgram_raw_final](assets/hgram_smote_final.png) ![hgram_mca_final](assets/hgram_mca_final.png)
+
 
 [INSERT THREE DENDROGRAMS]
 
