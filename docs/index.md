@@ -123,12 +123,18 @@ Based on the dendrograms, we observed that the strongest natural groupings seem 
 
 ### Clustering Metrics for k = 2 and k = 3
 
-| Metric                | Raw (k=2) | MCA (75%) (k=2) | SMOTE (k=2) | SMOTE + MCA (75%) (k=2) | SMOTE + MCA (95%) (k=2) | Raw (k=3) | MCA (75%) (k=3) | SMOTE (k=3) | SMOTE + MCA (75%) (k=3) | SMOTE + MCA (95%) (k=3) |
-|----------------------|-----------|------------------|-------------|--------------------------|--------------------------|-----------|------------------|-------------|--------------------------|--------------------------|
-| Silhouette Score     | 0.0837    | 0.293            | 0.123       | 0.319                    | 0.242                    | 0.0728    | 0.214            | 0.0684      | 0.217                    | 0.175                    |
-| Davies-Bouldin Score | 3.096     | 1.189            | 2.603       | 1.131                    | 1.474                    | 3.597     | 1.526            | 3.674       | 1.512                    | 1.547                    |
-| Fowlkes Mallow Score | 0.4597    | 0.483            | 0.481       | 0.0455                   | 0.452                    | 0.392     | 0.385            | 0.378       | 0.368                    | 0.410                    |
-| Adjusted Rand Index  | 0.0227    | 0.0227           | 0.0622      | 0.0356                   | 0.0587                   | 0.0260    | 0.0312           | 0.0656      | 0.0480                   | 0.0667                   |
+<small>
+
+| Metric                | **k = 2**                                                                                       | **k = 3**                                                                                       |
+|-----------------------|--------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+|                       | Raw       | MCA (75%) | SMOTE     | SMOTE + MCA (75%) | SMOTE + MCA (95%) | Raw       | MCA (75%) | SMOTE     | SMOTE + MCA (75%) | SMOTE + MCA (95%) |
+|-----------------------|-----------|------------|-----------|-------------------|-------------------|-----------|------------|-----------|-------------------|-------------------|
+| Silhouette Score      | 0.0837    | 0.293      | 0.123     | 0.319             | 0.242             | 0.0728    | 0.214      | 0.0684    | 0.217             | 0.175             |
+| Davies-Bouldin Score  | 3.096     | 1.189      | 2.603     | 1.131             | 1.474             | 3.597     | 1.526      | 3.674     | 1.512             | 1.547             |
+| Fowlkes Mallow Score  | 0.4597    | 0.483      | 0.481     | 0.0455            | 0.452             | 0.392     | 0.385      | 0.378     | 0.368             | 0.410             |
+| Adjusted Rand Index   | 0.0227    | 0.0227     | 0.0622    | 0.0356            | 0.0587            | 0.0260    | 0.0312     | 0.0656    | 0.0480            | 0.0667            |
+
+</small>
 
 Our silhouette score for two clusters and three clusters was 0.0837 and 0.0728, respectively. Such low silhouette scores indicate extremely weak clustering although k=2 was marginally better, suggesting that the data may more naturally divide into two groups rather than three. For k=2, the Davies-Bouldin score was 3.096, indicating decent compactness. When k=3, there was marginally better cluster separation at 3.597. The Fowlkes-Mallow score, which measures similarity between clusters, was at 0.459 for k=2 but 0.385 for k=3. Note that the score ranges from 0 to 1, with 1 indicating perfect clustering (high similarity within clusters and low similarity between clusters) and 0 indicating poor clustering. Interestingly enough, 
 
