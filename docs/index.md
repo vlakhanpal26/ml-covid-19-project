@@ -248,7 +248,7 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <th>Raw</th>
       <th>Raw MCA (75%)</th>
       <th>SMOTE</th>
-      <th>SMOTE MCA (75%)</th>
+      <th style="border-left: 4px solid black;">SMOTE MCA (75%)</th> <!-- Thick border here -->
       <th>SMOTE MCA (95%)</th>
     </tr>
   </thead>
@@ -258,7 +258,7 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <td>0.60</td>
       <td>0.56</td>
       <td>0.63</td>
-      <td>0.51</td>
+      <td style="border-left: 4px solid black;">0.51</td> <!-- Matching thick border -->
       <td>0.55</td>
     </tr>
     <tr>
@@ -266,7 +266,7 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <td>0.77</td>
       <td>0.66</td>
       <td>0.71</td>
-      <td>0.34</td>
+      <td style="border-left: 4px solid black;">0.34</td> <!-- Matching thick border -->
       <td>0.31</td>
     </tr>
     <tr style="border-top: 3px solid black;">
@@ -274,7 +274,7 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <td>0.63</td>
       <td>0.64</td>
       <td>0.82</td>
-      <td>0.69</td>
+      <td style="border-left: 4px solid black;">0.69</td> <!-- Matching thick border -->
       <td>0.71</td>
     </tr>
     <tr>
@@ -282,7 +282,7 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <td>0.67</td>
       <td>0.66</td>
       <td>0.79</td>
-      <td>0.71</td>
+      <td style="border-left: 4px solid black;">0.71</td> <!-- Matching thick border -->
       <td>0.74</td>
     </tr>
     <tr>
@@ -290,7 +290,7 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <td>0.71</td>
       <td>0.66</td>
       <td>0.82</td>
-      <td>0.66</td>
+      <td style="border-left: 4px solid black;">0.66</td> <!-- Matching thick border -->
       <td>0.71</td>
     </tr>
     <tr>
@@ -298,22 +298,12 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
       <td>0.76</td>
       <td>0.74</td>
       <td>0.81</td>
-      <td>0.69</td>
+      <td style="border-left: 4px solid black;">0.69</td> <!-- Matching thick border -->
       <td>0.72</td>
     </tr>
   </tbody>
 </table>
 
-
-| Metric                        | Raw  | Raw MCA (75%) | SMOTE | SMOTE MCA (75%) | SMOTE MCA (95%) |
-|------------------------------|------|----------------|--------|------------------|------------------|
-| Accuracy                     | 0.60 | 0.56           | 0.63   | 0.51             | 0.55             |
-| Predictions > 50% Confidence | 0.77 | 0.66           | 0.71   | 0.34             | 0.31             |
-|------------------------------|------|----------------|--------|------------------|------------------|
-| Not Worried ROC-AUC          | 0.63 | 0.64           | 0.82   | 0.69             | 0.71             |
-| Somewhat Worried ROC-AUC     | 0.67 | 0.66           | 0.79   | 0.71             | 0.74             |
-| Very Worried ROC-AUC         | 0.71 | 0.66           | 0.82   | 0.66             | 0.71             |
-| Micro-avg AUC                | 0.76 | 0.74           | 0.81   | 0.69             | 0.72             |
 
 
 ### Class-wise Precision, Recall, and F1 Scores
