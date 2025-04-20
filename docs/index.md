@@ -674,7 +674,8 @@ Several extensions of this project could take place to enhance both model perfor
 
 ## Gantt Chart
 
-For a closer look at our Gantt Chart, please visit our _ **UPDATE**_
+For a closer look at our Gantt Chart, please visit our [Ganett Chart](https://docs.google.com/spreadsheets/d/1E1p70RDD56d0I94hZAmpB6Yi8sk8Odf7/edit?usp=sharing&ouid=103694429117780372609&rtpof=true&sd=true)
+![gchart](assets\ganett_final.png)
 
 
 ## Video Presentation
