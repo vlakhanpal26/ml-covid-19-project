@@ -40,10 +40,11 @@ Understanding this relationship is crucial for refining public health messaging,
 1. **Hierarchical Clustering**
 - What & Why: Hierarchical clustering is an unsupervised learning technique that groups data points based on similarity, producing a tree-like structure called a dendrogram. Although our target variable has three predefined labels, this method helps us explore whether the data naturally clusters into three distinct groups, as expected, or whether there are more or fewer groupings. By identifying the potential number of natural clusters that emerge, we can gain insights into how individuals’ financial circumstances correlate with their perception of COVID-19 and better understand the separability or overlap between the groups. This can help inform future decisions for data preprocessing, feature engineering, or model selection/design.
 - How: We used the scipy.cluster.hierarchy package to apply hierarchical clustering and visualize the results with a dendrogram. This was done on the raw dataset (84 features), the raw MCA-reduced dataset (11 components, 75% variance) and the SMOTE-balanced MCA dataset (9 components, also preserving 75% variance). In all cases, we “cut” the resulting dendrogram into three clusters, given we have three expected perception classes (not worried, somewhat worried, or very worried about COVID-19). Comparing cluster structure across the datasets helped us assess the extent of class separability present in the natural data and how both feature reduction and synthetic balancing may have influenced underlying data patterns.
-  
+
 2. **Logistic Regression**
 - What & Why: Logistic regression is a simple and effective classification algorithm that models the probability of an event occurring using the sigmoid function. We chose logistic regression as a starting point due to its simplicity and training speed, making it a good baseline model for comparison with more complex methods. It is particularly useful for multi-class classification and also provides interpretable coefficients, helping us understand the impact of each feature on the final prediction. 
 - How: We implemented logistic regression using the SGDClassifier model from sklearn.linear_model with a 'log_loss' setting to support multi-class classification. The model was trained across all five dataset versions: the raw data, MCA-reduced raw data, SMOTE-balanced data, and two MCA-reduced SMOTE datasets (preserving 75% and 95% variance, respectively). For each input, the model generated class probabilities, with the final prediction corresponding to the category with the highest probability. This setup allowed us to evaluate logistic regression’s performance as a simple baseline across varying data structures.
+
 
 3. **Support Vector Machine (SVM)**
 - What & Why: SVM is a powerful classifier that finds the hyperplane that best separates the classes in high-dimensional spaces. We chose SVM because it performs well with high-dimensional data and complex feature spaces. SVM maximizes the margin between classes, which helps with generalization, especially in cases like ours where there might be complex decision boundaries due to diverse perceptions of COVID-19. Additionally, SVM is robust to overfitting, which is important given our limited sample size, and it can be regularized if necessary to improve performance.
@@ -53,9 +54,26 @@ Understanding this relationship is crucial for refining public health messaging,
 - What & Why: Random Forest is a supervised ensemble learning method that aggregates predictions from multiple decision trees to improve accuracy and reduce overfitting. It excels at capturing nonlinear relationships and interactions in high-dimensional data, which is valuable for modeling complex datasets like ours, where COVID-19 perceptions may be shaped by many interacting factors. Additionally, Random Forest models can provide estimates of feature importance, offering interpretability by highlighting which variables most influence predictions.
 - How: We implemented Random Forest using sklearn.ensemble.RandomForestClassifier and trained it on all five datasets: the raw data, MCA-reduced raw data, SMOTE-balanced data, and two MCA-reduced SMOTE datasets (preserving 75% and 95% variance, respectively). For each input, the model generated class probabilities by averaging predictions across the ensemble of decision trees. We also extracted three example cases to build a visualization tool that displays prediction probabilities alongside each person’s profile, helping us interpret how different features may drive the model’s decisions. This approach allowed us to evaluate performance across different data structures and gain additional insight through the model’s internal feature importance metrics.
 
+# Quantitative Metrics #
+**Hierarchical Clustering**
+- Silhouette Score: Measures how well each data point fits within its cluster (cohesion) and how distinct the clusters are from each other (separation). Ranges from [-1, 1], where a score of 1 indicates well-separated clusters with strong cohesion, and a score closer to -1 suggests poor clustering. 
+- Davies-Bouldin Score: Evaluates the average similarity between clusters by assessing intra-cluster compactness and inter-cluster separation. A score of 0 means perfect separation, and <1 is ideal.
+- Fowlkes-Mallows Score: Assesses the similarity between true labels and clustering results. Ranges from [0, 1], where a score closer to 1 suggests better alignment.
+- Adjusted Random Index: Evaluates the similarity between two clusters. Ranges from [-1,1], where 1 means perfect dissimilarity between clusters and -1 indicating extremely poor separation likely caused by extremely poor labeling. 
+
+**Logistic Regression, SVM, and Random Forest**
+- F1: Captures both the model’s ability to predict classes correctly and avoid missing instances that should have been classified by calculating the harmonic mean of precision and recall. Ranges from 0 to 1, with 1 being perfect and 0 indicating no correct classifications. 2 * ((Precision * Recall) / (Precision + Recall))
+    - Precision: Gives the proportion of true positives to the amount of total positives the model predicts. TP/(TP + FP) 
+    - Recall: Gives the proportion of true positive predictions from all actual positive samples in the dataset. TP/(TP + FN)
+    - Macro F1 Avg. vs. Weighted F1 Avg.: The weighted average represents a way to account for class imbalances that may skew the macro average, potentially offering a more balanced view of the model’s performance.
+- AUC-ROC (Area Under the Receiver Operating Characteristic Curve): Measures how well the model distinguishes between classes across all possible thresholds. 
+    - ROC Curves: ROC curves visualize results by showing the trade-offs between the True Positive Rate (TPR) and False Positive Rate (FPR) for each class. Curves further from the diagonal (at 0.5 AUC, representing random guessing) indicate better performance. 
+    - AUC: Provides a single scalar value representing the model’s overall ability to distinguish between classes. Ranges from [0, 1], with a score closer to 1 indicating good quality of classification.
+    - Macro-AUC vs Micro-AUC: Micro aggregates the contributions of all classes and treats each instance equally, potentially providing a clearer picture of overall performance compared to macro, especially in the presence of class imbalances. 
+- Accuracy: Reflects the overall percentage of correct predictions. (TP + TN) / (TP + FP + TN + FN)
 
 
-# Results and Discussion
+# Data Pre-processing # 
 
 ## Synthetic Minority Oversampling Technique (SMOTE) ##
 
@@ -90,36 +108,117 @@ Lastly, we also plotted bar charts for each MCA component, highlighting the top 
 
 On their own, these visualizations simply reveal how features group within components, which offers limited insight. However, our intention was to revisit these graphs after identifying which MCA components significantly impacted model performance. This allowed us to trace meaningful model behavior back to real-world features. For example, we expand on the interpretation of specific components in depth within our SVM analysis below.
 
-________________________________________________________________________________________________________________________________
-## Hierarchical Clustering
-![Dendrogram](assets/hclustering.png)
+# Results and Discussion #
 
-The visualization provides us with possible natural groups in our dataset. Based on the dendrogram, the strongest natural groups appear to be either two or three clusters. 
+## Hierarchical Clustering ##
 
-We performed hierarchical clustering with all the features and with MCA components. We found that using MCA components significantly improved the model’s performance as it removed noise from the data and made the distinction between the data points more apparent. 
+To explore potential groupings within the data, we applied hierarchical clustering to identify natural clusters based on respondents’ financial circumstances and their perception of COVID-19. We performed the clustering on the raw dataset (84 features), the raw MCA-reduced dataset (11 components, 75% variance) and the SMOTE-balanced MCA dataset (9 components, also preserving 75% variance) and then evaluated the results using common clustering metrics. We used the ward linkage method and investigated two-clusterings and three-clusterings. The dendrograms for raw data and SMOTE + 75% MCA are shown below.
 
-### Evaluation Metrics
+### Analysis: Clustering and Separability Metrics ###
 
-|               | Before MCA (k=2) | Before MCA (k=3) | After MCA (k=2) | After MCA (k=3) |
-|---------------|-------------------|------------------|-----------------|----------------|
-| **Silhouette Score**     | 0.083736          | 0.0728045         | 0.291713        | 0.214026       |
-| **Davies-Bouldin Score**  | 3.095933          | 3.596878          | 1.190206        | 1.519746       |
-| **Fowles Mallow Score**   | 0.459663          | 0.392232          | 0.482935        | 0.385412       |
+[INSERT THREE DENDROGRAMS]
 
-The Silhouette score measures separation and cohesion of clusters and ranges from [-1, 1]. A score of 1 indicates well-separated clusters with strong cohesion, while a score closer to -1 suggests poor clustering. Our silhouette score for two clusters is 0.29, indicating weak clustering. This could be due to poor feature selection, limiting the model’s ability to differentiate between groups, or too few samples, reducing the model’s ability to establish clear relationships within the data. 
+Based on the dendrograms, we observed that the strongest natural groupings seem to fall into either two or three clusters. 
 
-The Davies-Bouldin score measures how separated and compact the clusters are. A score of 0 means perfect separation and < 1 is ideal. Our score of 1.19 indicates decent compactness. When k=3, there was slightly worse cluster separation. This may be indicating that although the clustering is tight, the points in the clusters may not be closely related or there may be significant overlap between two groups. 
 
-This is likely the case because the Fowlkes-Mallow score – which quantifies similarity within clusters – is not very high at 0.48 for k=2 and 0.38 for k=3. Note that the score ranges from 0 to 1, with 1 indicating perfect clustering (high similarity within clusters and low similarity between clusters) and 0 indicating poor clustering. Interestingly enough, Fowlkes-Mallow score was lower for k=3 even though it appears that the data naturally grouped into three categories: not worried, somewhat worried, and very worried about COVID-19. This suggests we may need to reexamine our data to determine if, currently, the data better divides into 2 groups and what gaps exist that we may need to address.
+### Clustering Metrics for k = 2 and k = 3
 
-### Future Steps
-To improve the clustering, we may need to enhance the distinction within our data. We will experiment with decreasing/increasing the number of MCA components, which may result in improved feature selection. Additionally, will also implement SMOTE (Synthetic Minority Over-sampling Technique) to improve the quality and representativeness of the data by generating synthetic data points for any underrepresented classes, ensuring more balanced samples across all target labels. Finally, looking into other linkage methods for hierarchical clustering may also be beneficial. Currently, we are using Ward linkage, as it produces the most organized dendrogram, but testing other methods like complete and average linkage may reveal alternative natural groupings in the data
+| Metric                | Raw (k=2) | MCA (75%) (k=2) | SMOTE (k=2) | SMOTE + MCA (75%) (k=2) | SMOTE + MCA (95%) (k=2) | Raw (k=3) | MCA (75%) (k=3) | SMOTE (k=3) | SMOTE + MCA (75%) (k=3) | SMOTE + MCA (95%) (k=3) |
+|----------------------|-----------|------------------|-------------|--------------------------|--------------------------|-----------|------------------|-------------|--------------------------|--------------------------|
+| Silhouette Score     | 0.0837    | 0.293            | 0.123       | 0.319                    | 0.242                    | 0.0728    | 0.214            | 0.0684      | 0.217                    | 0.175                    |
+| Davies-Bouldin Score | 3.096     | 1.189            | 2.603       | 1.131                    | 1.474                    | 3.597     | 1.526            | 3.674       | 1.512                    | 1.547                    |
+| Fowlkes Mallow Score | 0.4597    | 0.483            | 0.481       | 0.0455                   | 0.452                    | 0.392     | 0.385            | 0.378       | 0.368                    | 0.410                    |
+| Adjusted Rand Index  | 0.0227    | 0.0227           | 0.0622      | 0.0356                   | 0.0587                   | 0.0260    | 0.0312           | 0.0656      | 0.0480                   | 0.0667                   |
+
+Our silhouette score for two clusters and three clusters was 0.0837 and 0.0728, respectively. Such low silhouette scores indicate extremely weak clustering although k=2 was marginally better, suggesting that the data may more naturally divide into two groups rather than three. For k=2, the Davies-Bouldin score was 3.096, indicating decent compactness. When k=3, there was marginally better cluster separation at 3.597. The Fowlkes-Mallow score, which measures similarity between clusters, was at 0.459 for k=2 but 0.385 for k=3. Note that the score ranges from 0 to 1, with 1 indicating perfect clustering (high similarity within clusters and low similarity between clusters) and 0 indicating poor clustering. Interestingly enough, 
+
+Such poor clustering could be due to too few samples, reducing the model’s ability to establish clear relationships within the data or poor feature selection, limiting the model’s ability to differentiate between groups. We further explored these potential causes by performing SMOTE and MCA on our data. With SMOTE, we found that the two-cluster model’s performance improved whereas the three-cluster-model performed worse, likely because SMOTE introduced noise to already noisy data. Two-clustering likely performed better with SMOTE because SMOTE filled in the gaps in the data. However, it is worth pointing out that with SMOTE, the Adjusted Random Index was better for k=3, suggesting that despite the clustering being better in k=2, points were incorrectly clustered. 
+
+We also performed MCA to investigate if it was the number of features that was negatively impacting clustering. We found that for both k=2 and k=3, MCA substantially improved performance. This is likely due to the fact that MCA removed noise from the data, making it easier to cluster. The accuracy of the predictions, in particular, was much higher, although it is worth pointing out that compactness decreased, indicating that even though performance improved that data points do not strongly cluster together. 
+
+### Analysis: t-SNE and UMAP ###
+
+Results:
+| Embedding Method        | Silhouette Score |
+|-------------------------|------------------|
+| t-SNE (75% variance)    | -0.0203          |
+| t-SNE (95% variance)    | -0.0172          |
+| UMAP (75% variance)     | -0.0237          |
+| UMAP (95% variance)     | -0.0194          |
+
+t-SNE on MCA (75% variance)
+[INSERT IMAGE]
+[INSERT IMAGE]
+
+Figures above show the corresponding scatter plots; colours denote “Not Worried”, “Somewhat Worried”, and “Very Worried” respondents.
+
+No visually distinct regions appear for any class. Quantitatively, both embeddings yield negative silhouette values, indicating that, on average, observations lie closer to members of other classes than to members of their own class.
+
+The absence of separable structure in both t‑SNE and UMAP projections suggests that the worry labels do not correspond to latent clusters in the underlying feature space after capturing 75 % of categorical variance. Additional experiments retaining 95 % variance (not shown) produced similarly negative silhouettes, confirming that the remaining 20 % of inertia consists largely of noise with respect to class separability.
+
+This finding explains the weak dendrogram partitions obtained with agglomerative clustering: the data simply lack geometric cohesion along the worry dimension. Consequently, subsequent analyses focus on supervised techniques that can exploit subtle, high‑dimensional boundaries rather than expecting unsupervised algorithms to recover distinct groups.
+
+### Conclusion ###
+
+Overall we found that a combination of SMOTE and MCA performed the best because SMOTE filled gaps in the data, improving the clustering of minority classes while MCA removed noise from the data making the points easier to cluster. However, across all models, the clustering was not very strong possibly because there is nonlinearity in the data. To further explore this, we ran the data on models that are suitable for non-linear data and in fact found that those models performed better. 
+
 
 ## Logistic Regression ##
 
+As a baseline supervised model, we implemented logistic regression on all five versions of our dataset: the raw data, MCA-reduced raw data, SMOTE-balanced data, and two MCA-reduced SMOTE datasets (preserving 75% and 95% of the original variance, respectively). In all cases, we trained a logistic regression classifier using the SGDClassifier model from sklearn.linear_model, with a 'log_loss' setting to support multi-class classification. The dataset was split into a 60% training / 40% testing split using train_test_split from sklearn.model_selection. We used the SGDClassifier instead of traditional LogisticRegression to manually control learning dynamics and simulate a training loop. We chose a low learning rate (learning_rate = "constant" and eta0 = 0.0001), high max iterations (max_iter = 1000), and tight convergence tolerance (tol = 1e-10, max_iter = 1000) to promote gradual, stable learning and closely monitor convergence behavior over time.
+
+All models were evaluated using standard accuracy metrics and ROC-AUC curves to assess performance on the test set, the results of which are shown below.
+
+### Analysis of Standard Metrics on All Models ###
+
+| Metric                        | Raw  | Raw MCA (75%) | SMOTE | SMOTE MCA (75%) | SMOTE MCA (95%) |
+|------------------------------|------|----------------|--------|------------------|------------------|
+| Accuracy                     | 0.60 | 0.56           | 0.63   | 0.51             | 0.55             |
+| Predictions > 50% Confidence | 0.77 | 0.66           | 0.71   | 0.34             | 0.31             |
+| Not Worried ROC-AUC          | 0.63 | 0.64           | 0.82   | 0.69             | 0.71             |
+| Somewhat Worried ROC-AUC     | 0.67 | 0.66           | 0.79   | 0.71             | 0.74             |
+| Very Worried ROC-AUC         | 0.71 | 0.66           | 0.82   | 0.66             | 0.71             |
+| Micro-avg AUC                | 0.76 | 0.74           | 0.81   | 0.69             | 0.72             |
 
 
+### Class-wise Precision, Recall, and F1 Scores
 
+| Class             | Metric   | Raw  | Raw MCA | SMOTE | SMOTE MCA (75%) | SMOTE MCA (95%) |
+|------------------|----------|------|---------|--------|------------------|------------------|
+| Not Worried      | Precision| 0.49 | 0.00    | 0.68   | 0.55             | 0.61             |
+|                  | Recall   | 0.33 | 0.00    | 0.62   | 0.53             | 0.56             |
+|                  | F1       | 0.40 | 0.00    | 0.65   | 0.54             | 0.58             |
+| Somewhat Worried | Precision| 0.64 | 0.56    | 0.63   | 0.50             | 0.51             |
+|                  | Recall   | 0.85 | 0.99    | 0.63   | 0.34             | 0.38             |
+|                  | F1       | 0.73 | 0.72    | 0.63   | 0.41             | 0.44             |
+| Very Worried     | Precision| 0.51 | 0.40    | 0.60   | 0.50             | 0.52             |
+|                  | Recall   | 0.26 | 0.02    | 0.64   | 0.67             | 0.69             |
+|                  | F1       | 0.34 | 0.03    | 0.62   | 0.57             | 0.59             |
+| Macro Avg.       | Precision| 0.55 | 0.48    | 0.63   | 0.51             | 0.55             |
+|                  | Recall   | 0.48 | 0.34    | 0.63   | 0.51             | 0.54             |
+|                  | F1       | 0.49 | 0.25    | 0.63   | 0.50             | 0.54             |
+| Weighted Avg.    | Precision| 0.58 | 0.60    | 0.64   | 0.51             | 0.55             |
+|                  | Recall   | 0.60 | 0.56    | 0.63   | 0.51             | 0.55             |
+|                  | F1       | 0.57 | 0.41    | 0.63   | 0.50             | 0.54             |
+
+The worst performing model was SMOTE + MCA with 75 percent variance preserved possibly because MCA introduced more complexity into the data that the model was not able to comprehend. The best performing model was SMOTE with 63 percent accuracy. This model performed the best likely because SMOTE balanced the data and allowed for better generalizability in minority classes. To further prove this point, if we compare the models that ran on raw data and SMOTE data, we see that SMOTE drastically improved performance across all metrics particularly for the minority classes--not worried and very worried. 
+
+### Analysis: Worst and Best Models  ###
+
+We expand on our analysis on the best and worst models. 
+
+Examining the AUC-ROC curves, we see that in comparison to the SMOTE + 75% MCA models, the curves in the SMOTE model notably shift outward, meaning that SMOTE logistic regression is better at distinguishing false positives from true positives across all categories. However for both the best and worst performing models, the AUC-ROC curves are far from ideal, suggesting that logistic regression may not be the most optimal classifier for our data. 
+
+[AUC CURVES]
+
+This is further supported by the fact that the loss curves (shown below) plateaued early on in training despite training the models on 1000 epochs. The models are unable to fully learn from the data indicating that the data has a nonlinear and nonseparable nature.
+
+[LOSS CURVES]
+
+### Conclusion ###
+
+As a result, while logistic regression served as a baseline model, it highlighted the need for more robust classifiers like SVM or Random Forest which are better suited for data with complex relationships. It also highlighted that although COVID greatly impacted individuals’ personal finances, there is a complex relationship between insurance and personal finance circumstances and attitude towards the coronavirus pandemic.
+____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
 ## Support Vector Machine (SVM)
 To classify respondents’ perception of COVID-19, we implemented SVM classifiers on two versions of the data – one being the raw data, and the other being the MCA-transformed data.  
 
