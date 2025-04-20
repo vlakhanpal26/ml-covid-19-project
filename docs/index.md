@@ -6,11 +6,23 @@ description: "CS 7641 Group 16"
 
 ## Table of Contents
 - [Introduction and Background](#introduction-and-background)
-  - [Literature Review](#literature-review)
-  - [Dataset Description and Link](#dataset-description-and-link)
 - [Problem Definition](#problem-definition)
-  - [Problem](#problem)
-  - [Motivations](#motivations)
+- [Methods](#methods)
+  - [Data Preprocessing](#data-preprocessing)
+  - [ML Algorithms and Models](#ml-algorithms-and-models)
+- [Quantitative Metrics](#quantitative-metrics)
+- [Data Pre-processing](#data-pre-processing)
+  - [Synthetic Minority Oversampling Technique (SMOTE)](#synthetic-minority-oversampling-technique-smote)
+  - [Multiple Correspondence Analysis (MCA)](#multiple-correspondence-analysis-mca)
+- [Results and Discussion](#results-and-discussion)
+  - [Hierarchical Clustering](#hierarchical-clustering)
+  - [Logistic Regression](#logistic-regression)
+  - [Support Vector Machine (SVM)](#support-vector-machine-svm)
+- [Expected Results](#expected-results)
+- [References](#references)
+- [Additional Submission Requirements](#additional-submission-requirements)
+
+
 
 # Introduction and Background
 
