@@ -483,8 +483,8 @@ Examining the AUC-ROC curves of the worst and best models (below), we see that i
 
 This is further supported by the fact that the loss curves (shown below) plateaued early on in training despite training the models on 1000 epochs. The models are unable to fully learn from the data indicating that the data has a nonlinear and nonseparable nature.
 
-![loss_curve_worst_final](assets\loss_curve_worst_final.png)
-![loss_curve_best_final](assets\loss_curve_best_final.png)
+![loss_curve_worst_final](assets/loss_curve_worst_final.png)
+![loss_curve_best_final](assets/loss_curve_best_final.png)
 
 
 ### Conclusion 
