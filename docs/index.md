@@ -18,6 +18,7 @@ description: "CS 7641 Group 16"
   - [Hierarchical Clustering](#hierarchical-clustering)
   - [Logistic Regression](#logistic-regression)
   - [Support Vector Machine (SVM)](#support-vector-machine-svm)
+  - [Random Forest](#random-forest)
 - [Expected Results](#expected-results)
 - [References](#references)
 - [Additional Submission Requirements](#additional-submission-requirements)
@@ -557,6 +558,224 @@ To understand what these MCA components represent in terms of the original featu
 ​​In summary, this analysis of MCA component importance highlights which latent feature combinations are most predictive of COVID-19 perception and which contribute little or introduce noise. Components like X1 and X2 captured clear, interpretable profiles – such as older individuals with healthcare concerns or economically vulnerable adults – that aligned with strong model performance. In contrast, X7, X3, and X10 included overlapping but ambiguously combined features that lacked clear directional signals, limiting their utility. Moving forward, these insights may help inform future feature engineering and dimensionality reduction decisions. We plan to continue leveraging our MCA components and apply these findings to additional models, such as logistic regression, to further improve performance and interpretability.
 
 ![perm_imp_mca](assets/image_3.png)
+
+## Random Forest
+
+As our third supervised model to classify respondents’ perception of COVID-19, we implemented Random Forest classifiers across five different versions of our dataset: the raw data, MCA-transformed raw data (75% variance), SMOTE-balanced data, and two MCA-reduced SMOTE datasets (preserving 75% and 95% of the variance, respectively). The Random Forest classifier (from the sklearn.ensemble library, using the RandomForestClassifier model) was trained on an 80/20 split of each dataset using train_test_split from sklearn.model_selection. To optimize performance, we used GridSearchCV with 5-fold cross-validation to tune hyperparameters. Specifically, we searched over the number of trees (n_estimators), tree depth (max_depth), and minimum samples required to split a node (min_samples_split). These parameters were chosen for their direct impact on model accuracy.
+
+All models were evaluated using standard accuracy metrics and ROC-AUC curves to assess performance on the test set, the results of which are shown below.
+
+
+### Analysis of Standard Metrics on All Models ###
+
+#### Metrics
+
+<table cellspacing="0" cellpadding="6" border="1" style="border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th>Metric</th>
+      <th>Raw</th>
+      <th>Raw MCA (75%)</th>
+      <th style="border-: 6px solid black;">SMOTE</th>
+      <th>SMOTE MCA (95%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Accuracy</td>
+      <td>0.5802</td>
+      <td>0.6091</td>
+      <td style="border-: 6px solid black;">0.7282</td>
+      <td>0.6795</td>
+    </tr>
+    <tr style="border-top: 2px solid black;">
+      <td style="border-: 6px solid black;">Not Worried ROC-AUC</td>
+      <td style="border-: 6px solid black;">0.73</td>
+      <td style="border-: 6px solid black;">0.62</td>
+      <td style="border-: 6px solid black;">0.93</td>
+      <td style="border-: 6px solid black;">0.87</td>
+    </tr>
+    <tr>
+      <td>Somewhat Worried ROC-AUC</td>
+      <td>0.62</td>
+      <td>0.62</td>
+      <td style="border-: 6px solid black;">0.88</td>
+      <td>0.83</td>
+    </tr>
+    <tr>
+      <td>Very Worried ROC-AUC</td>
+      <td>0.70</td>
+      <td>0.74</td>
+      <td style="border-: 6px solid black;">0.88</td>
+      <td>0.86</td>
+    </tr>
+    <tr>
+      <td>Micro-avg AUC</td>
+      <td>0.77</td>
+      <td>0.75</td>
+      <td style="border-: 6px solid black;">0.90</td>
+      <td>0.85</td>
+    </tr>
+  </tbody>
+</table>
+
+<table cellspacing="0" cellpadding="6" border="1" style="border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th>Class</th>
+      <th>Metric</th>
+      <th>Raw</th>
+      <th>Raw MCA</th>
+      <th>SMOTE</th>
+      <th>SMOTE MCA (75%)</th>
+      <th>SMOTE MCA (95%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-top: 2px solid black;">
+      <td rowspan="3">Not Worried</td>
+      <td>Precision</td>
+      <td>0.75</td>
+      <td>0.54</td>
+      <td>0.84</td>
+      <td>0.73</td>
+      <td>0.84</td>
+    </tr>
+    <tr>
+      <td>Recall</td>
+      <td>0.17</td>
+      <td>0.24</td>
+      <td>0.76</td>
+      <td>0.58</td>
+      <td>0.65</td>
+    </tr>
+    <tr>
+      <td>F1</td>
+      <td>0.27</td>
+      <td>0.33</td>
+      <td>0.80</td>
+      <td>0.64</td>
+      <td>0.73</td>
+    </tr>
+
+    <tr style="border-top: 2px solid black;">
+      <td rowspan="3">Somewhat Worried</td>
+      <td>Precision</td>
+      <td>0.59</td>
+      <td>0.63</td>
+      <td>0.72</td>
+      <td>0.58</td>
+      <td>0.63</td>
+    </tr>
+    <tr>
+      <td>Recall</td>
+      <td>0.90</td>
+      <td>0.87</td>
+      <td>0.64</td>
+      <td>0.54</td>
+      <td>0.70</td>
+    </tr>
+    <tr>
+      <td>F1</td>
+      <td>0.71</td>
+      <td>0.73</td>
+      <td>0.67</td>
+      <td>0.56</td>
+      <td>0.66</td>
+    </tr>
+
+    <tr style="border-top: 2px solid black;">
+      <td rowspan="3">Very Worried</td>
+      <td>Precision</td>
+      <td>0.41</td>
+      <td>0.52</td>
+      <td>0.65</td>
+      <td>0.56</td>
+      <td>0.61</td>
+    </tr>
+    <tr>
+      <td>Recall</td>
+      <td>0.17</td>
+      <td>0.31</td>
+      <td>0.79</td>
+      <td>0.73</td>
+      <td>0.69</td>
+    </tr>
+    <tr>
+      <td>F1</td>
+      <td>0.24</td>
+      <td>0.39</td>
+      <td>0.71</td>
+      <td>0.63</td>
+      <td>0.65</td>
+    </tr>
+
+    <tr style="border-top: 4px solid black;">
+      <td rowspan="3">Macro Avg.</td>
+      <td>Precision</td>
+      <td>0.58</td>
+      <td>0.56</td>
+      <td>0.73</td>
+      <td>0.62</td>
+      <td>0.69</td>
+    </tr>
+    <tr>
+      <td>Recall</td>
+      <td>0.41</td>
+      <td>0.47</td>
+      <td>0.73</td>
+      <td>0.62</td>
+      <td>0.68</td>
+    </tr>
+    <tr>
+      <td>F1</td>
+      <td>0.41</td>
+      <td>0.48</td>
+      <td>0.73</td>
+      <td>0.61</td>
+      <td>0.68</td>
+    </tr>
+
+    <tr style="border-top: 2px solid black;">
+      <td rowspan="3">Weighted Avg.</td>
+      <td>Precision</td>
+      <td>0.59</td>
+      <td>0.59</td>
+      <td>0.74</td>
+      <td>0.63</td>
+      <td>0.70</td>
+    </tr>
+    <tr>
+      <td>Recall</td>
+      <td>0.58</td>
+      <td>0.61</td>
+      <td>0.73</td>
+      <td>0.61</td>
+      <td>0.68</td>
+    </tr>
+    <tr>
+      <td>F1</td>
+      <td>0.51</td>
+      <td>0.57</td>
+      <td>0.73</td>
+      <td>0.61</td>
+      <td>0.68</td>
+    </tr>
+  </tbody>
+</table>
+
+
+The worst performing model was the one trained on the original dataset, most likely due to poor class balance. The best performing model was the one trained on the SMOTE augmented dataset, likely because of the class balancing properties of SMOTE. Contrary to our original hypothesis, using MCA dimensionality reduction did not improve performance. This is likely because the dataset contains too many complex relationships, and therefore all of the variance is needed in order to train a model effectively. 
+
+In the evaluation, the RandomForest model trained on the raw dataset was the least effective. It achieved an accuracy of 58%, a macro‑averaged precision of 58%, a macro‑averaged recall of 41 %, and a macro‑averaged F1‑score of 41%. By contrast, the RandomForest trained on SMOTE data was the top performer, reaching 72.8% accuracy, 73% macro‑precision, 73% macro‑recall, and 73% macro‑F1. These changes correspond to absolute gains of 14.8 percentage points in accuracy, 32 in precision, 32 in recall, and 32 in F1‑score.
+
+Improvements like these highlight the importance of addressing class imbalance. Oversampling the minority classes with SMOTE helped the RandomForest learn more balanced decision boundaries, which in turn boosted its ability to detect under‑represented categories. For these reasons, we will concentrate our further analysis on the raw and SMOTE RandomForest models to explore the trade offs between simplicity and balanced classification.
+
+![worst_roc_curve_rf_final](assets/worst_roc_curve_rf_final.png)
+![best_roc_curve_rf_final](assets/best_roc_curve_rf_final.png)
+
+Comparing the two plots, using the raw data, each curve stays close to the diagonal and rises only slowly, staying very close to random. In the SMOTE‑resampled chart, however, all three curves sweep decisively toward the top left corner: “Very Worried” reaches an AUC of approximately 0.88, “Somewhat Worried” about 0.88, and “Not Worried” nearly 0.93. The shift shows that oversampling the minority classes helped the RandomForest learn much sharper decision boundaries, producing higher true‑positive rates at every false positive level. This confirms that balancing the minority classes dramatically improved the Random Forest’s ability to distinguish between all three worry levels.
+
 
 <!-- HTML Prediction Viewer-->
 <h3>Prediction Viewer</h3>

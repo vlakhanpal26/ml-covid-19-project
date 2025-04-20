@@ -18,6 +18,8 @@ def random_forest_pipeline(X_orig, y, random_seed, param_grid):
     grid_search.fit(X_train, y_train)
     model = grid_search.best_estimator_
 
+    print("Best Paramaters:", grid_search.best_params_)
+
     model.fit(X_train, y_train)
     y_pred = model.predict(X_test)
 
@@ -68,6 +70,8 @@ def random_forest_pipeline(X_orig, y, random_seed, param_grid):
     fpr["micro"], tpr["micro"], _ = roc_curve(y_test_bin.ravel(), y_proba.ravel())
     roc_auc["micro"] = auc(fpr["micro"], tpr["micro"])
     print(f"Micro-average AUC: {roc_auc['micro']:.2f}")
+    roc_auc_macro = roc_auc_score(y_test, y_proba, multi_class='ovr', average='macro')
+    print("ROC AUC (macro):", roc_auc_macro)
 
     # plot ROC curves
     plt.figure(figsize=(8, 6))
