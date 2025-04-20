@@ -619,6 +619,8 @@ All models were evaluated using standard accuracy metrics and ROC-AUC curves to 
   </tbody>
 </table>
 
+### Class-wise Precision, Recall, and F1 Scores
+
 <table cellspacing="0" cellpadding="6" border="1" style="border-collapse: collapse;">
   <thead>
     <tr>
