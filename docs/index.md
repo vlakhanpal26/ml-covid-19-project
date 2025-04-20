@@ -510,7 +510,6 @@ _Not Worried: This is all an overreaction. The disease is not that serious.  We 
 | Metric                          | Raw | Raw MCA | SMOTE | SMOTE MCA 0.75 | SMOTE MCA 0.95 |
 |----------------------------------|-----|---------|--------|------------------|------------------|
 | **Accuracy**                     | 0.56 | 0.58    | 0.68   | 0.59             | 0.66             |
-| **Predictions >50% confidence** |     |         |        |                  |                  |
 | Not Worried ROC-AUC             | 0.74 | 0.76    | 0.90   | 0.79             | 0.88             |
 | Somewhat Worried ROC-AUC        | 0.69 | 0.68    | 0.85   | 0.77             | 0.84             |
 | Very Worried ROC-AUC            | 0.61 | 0.65    | 0.82   | 0.76             | 0.76             |
