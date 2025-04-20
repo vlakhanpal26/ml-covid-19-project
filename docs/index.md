@@ -125,6 +125,8 @@ Based on the dendrograms, we observed that the strongest natural groupings seem 
 
 <small>
 
+
+
 | Metric                | **k = 2**                                                                  | **k = 3**                                                                  |
 |-----------------------|-------------------------------------------------------------------- -------|----------------------------------------------------------------------------|
 |                       | Raw       | MCA (75%)  | SMOTE     | SMOTE + MCA (75%) | SMOTE + MCA (95%) | Raw       | MCA (75%)  | SMOTE     | SMOTE + MCA (75%) | SMOTE + MCA (95%) |
