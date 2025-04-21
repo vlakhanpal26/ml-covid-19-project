@@ -234,17 +234,41 @@ We also performed MCA to investigate if it was the number of features that was n
 
 ### Analysis: t-SNE and UMAP 
 
-#### Results
-| Embedding Method        | Silhouette Score |
-|-------------------------|------------------|
-| t-SNE (75% variance)    | -0.0203          |
-| t-SNE (95% variance)    | -0.0172          |
-| UMAP (75% variance)     | -0.0237          |
-| UMAP (95% variance)     | -0.0194          |
+To investigate whether the three worry‑level classes form coherent geometric clusters after dimensionality reduction and, in turn, to understand the poor performance of hierarchical clustering reported above, we performed t-SNE and UMAP analysis.
 
-t-SNE on MCA (75% variance)
-**[INSERT IMAGE]
-[INSERT IMAGE]**
+#### Results
+<table cellspacing="0" cellpadding="6" border="1" style="border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th>Embedding&nbsp;Method</th>
+      <th>Silhouette&nbsp;Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>t‑SNE&nbsp;(75% variance)</td>
+      <td>-0.0203</td>
+    </tr>
+    <tr>
+      <td>t‑SNE&nbsp;(95% variance)</td>
+      <td>-0.0172</td>
+    </tr>
+    <tr>
+      <td>UMAP&nbsp;(75% variance)</td>
+      <td>-0.0237</td>
+    </tr>
+    <tr>
+      <td>UMAP&nbsp;(95% variance)</td>
+      <td>-0.0194</td>
+    </tr>
+  </tbody>
+</table>
+
+#### t-SNE on MCA (75% variance)
+![tsne_75](assets/tsne_75.png)
+
+#### UMAP on MCA (75% variance)
+![umap_75](assets/umap_75.png)
 
 Figures above show the corresponding scatter plots; colours denote “Not Worried”, “Somewhat Worried”, and “Very Worried” respondents.
 
