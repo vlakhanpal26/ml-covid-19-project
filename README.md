@@ -14,6 +14,7 @@
 - /codes/SVM_final.ipynb: SVM  model training and evaluation.
 - /codes/h_clustering.ipynb: Hierarchical clustering implementation and dendrogram generation.
 - /codes/clusters/: Contains predicted clusters for hierarchical clustering with k=3, used for the Fowlkes-Mallow score evaluation.
+
 /data/: Directory for all relevant data (CSV) files.
 - /data/Rawdata.csv: Unprocessed raw survey dataset.
 - /data/final_df.csv: Fully processed, one-hot encoded dataset excluding the target.
