@@ -838,7 +838,7 @@ Several extensions of this project could take place to enhance both model perfor
 ## Gantt Chart
 
 For a closer look at our Gantt Chart, please visit our [Gantt Chart](https://docs.google.com/spreadsheets/d/1E1p70RDD56d0I94hZAmpB6Yi8sk8Odf7/edit?usp=sharing&ouid=103694429117780372609&rtpof=true&sd=true)
-![gchart](assets/gantt_final.png)
+![gchart](assets/gantt_final.png).
 
 ## Proposal Video Presentation
 You can view our proposal's video presentation on [YouTube](https://youtu.be/MDyM2xItiBo). Our proposal presentation is also available on [Google Slides](https://docs.google.com/presentation/d/1B2bkujqyc6Nb2YeeNmBzmpjJ3HGh5ZLjmKWzUqO1b1s/edit?usp=sharing).
