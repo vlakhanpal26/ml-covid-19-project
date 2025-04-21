@@ -26,6 +26,7 @@
 - /data/mca_components_smote.csv: MCA-transformed version of the SMOTE dataset.
 - /data/mca_components_smote_75.csv: MCA-transformed version of the SMOTE dataset, preserving 75% variance.
 - /data/mca_components_smote_95.csv: MCA-transformed version of the SMOTE dataset, preserving 95% variance.
+
 /docs/: Folder reserved for GitHub Pages integration (including Jekyll template, assets, etc.).
 
 ## GitHub Pages Guidance
